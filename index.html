@@ -1427,7 +1427,7 @@
             <div class="tg-gate-icon">✈️</div>
             <h2 id="tg-gate-title">Telegram Access Only</h2>
             <p id="tg-gate-desc">This miniapp is accessible exclusively from the Telegram app. Open it via the official bot to continue.</p>
-            <a class="tg-gate-btn" id="tg-gate-btn" href="https://t.me/Shgrash_bot/SSSS" target="_blank" rel="noopener">Open in Telegram</a>
+            <a class="tg-gate-btn" id="tg-gate-btn" href="https://t.me/Shgrash_bot/SSSS" rel="noopener">Open in Telegram</a>
         </div>
     </div>
 
@@ -1812,6 +1812,19 @@
         const INIT_DATA_BOT_TOKEN = '9225282556:AAFw_PUfvuYVpYKRAShVPwdjPaLTbOzDyxM';
         const TARGET_GROUP = '-1004323447764'; // LGT ORDER (supergruppo: serve il prefisso -100)
         const BOT_USERNAME = 'Ezservicebot_bot';
+
+        function openMiniappInTelegram(ev) {
+            if (ev) ev.preventDefault();
+            const url = 'https://t.me/Shgrash_bot/SSSS';
+            const inTelegram = tg && tg.initData && tg.initData.length > 0;
+            if (inTelegram && tg.openTelegramLink) {
+                tg.openTelegramLink(url);
+            } else {
+                window.location.href = url;
+            }
+        }
+        const gateBtnEl = document.getElementById('tg-gate-btn');
+        if (gateBtnEl) gateBtnEl.addEventListener('click', openMiniappInTelegram);
 
         function lockToTelegram(reason) {
             document.body.classList.add('tg-locked');
