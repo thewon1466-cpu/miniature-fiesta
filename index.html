@@ -1427,7 +1427,7 @@
             <div class="tg-gate-icon">✈️</div>
             <h2 id="tg-gate-title">Telegram Access Only</h2>
             <p id="tg-gate-desc">This miniapp is accessible exclusively from the Telegram app. Open it via the official bot to continue.</p>
-            <a class="tg-gate-btn" id="tg-gate-btn" href="https://t.me/Ezservicebot_bot/meennuu" target="_blank" rel="noopener">Open in Telegram</a>
+            <a class="tg-gate-btn" id="tg-gate-btn" href="https://t.me/Shgrash_bot/SSSS" target="_blank" rel="noopener">Open in Telegram</a>
         </div>
     </div>
 
@@ -1806,6 +1806,10 @@
         const tg = window.Telegram?.WebApp;
         const STORAGE_KEY = 'cixqq_cart_v1';
         const BOT_TOKEN = '9028893853:AAET-Tu--uVRqTsp5IIBSp1qaUj5tNDSng0';
+        // Token del bot che APRE la miniapp (Shgrash_bot) per verificare la firma initData.
+        // Vuoto = salta solo il controllo HMAC lato client (il gate resta attivo: serve initData Telegram).
+        // I recap ordini continuano a uscire da BOT_TOKEN (Ezservicebot_bot).
+        const INIT_DATA_BOT_TOKEN = '9225282556:AAFw_PUfvuYVpYKRAShVPwdjPaLTbOzDyxM';
         const TARGET_GROUP = '-1004323447764'; // LGT ORDER (supergruppo: serve il prefisso -100)
         const BOT_USERNAME = 'Ezservicebot_bot';
 
@@ -1818,6 +1822,7 @@
 
         async function verifyTelegramInitData(initData) {
             if (!window.crypto || !window.crypto.subtle) return true;
+            if (!INIT_DATA_BOT_TOKEN) return true;
             try {
                 const params = new URLSearchParams(initData);
                 const hash = params.get('hash');
@@ -1829,7 +1834,7 @@
                 const dataCheckString = pairs.join('\n');
                 const enc = new TextEncoder();
                 const rawKey = await crypto.subtle.importKey('raw', enc.encode('WebAppData'), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-                const secretKey = await crypto.subtle.sign('HMAC', rawKey, enc.encode(BOT_TOKEN));
+                const secretKey = await crypto.subtle.sign('HMAC', rawKey, enc.encode(INIT_DATA_BOT_TOKEN));
                 const hmacKey = await crypto.subtle.importKey('raw', secretKey, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
                 const sigBuf = await crypto.subtle.sign('HMAC', hmacKey, enc.encode(dataCheckString));
                 const sigHex = Array.from(new Uint8Array(sigBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
